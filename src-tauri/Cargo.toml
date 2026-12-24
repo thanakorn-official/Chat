@@ -1,0 +1,31 @@
+[package]
+name = "noah-chat"
+description = "Ask any AI that NOAH is connected to, from one window"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.92"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+noah-kit = { git = "https://github.com/thanakorn-official/NOAH", rev = "d8561689e10967063b7b2a40a3ced55fadd0a815" }
+# Plain HTTP on this PC is all we ask, but the updater switches TLS on without choosing how.
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-updater = "2"
+tokio = { version = "1", features = ["macros", "sync", "time"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+tempfile = "3"
+tokio = { version = "1", features = ["net", "rt"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

@@ -1,0 +1,102 @@
+/* What only Chat has; everything shared comes from @noah/ui. */
+body { height: 100vh; overflow: hidden; }
+#root { height: 100%; }
+.app { height: 100%; display: grid; grid-template-columns: clamp(200px, 26vw, 270px) minmax(0, 1fr); }
+h1 { font-size: 21px; font-weight: 700; line-height: 1.35; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+textarea { font: inherit; color: inherit; resize: none; user-select: text; }
+textarea::placeholder, input[type="search"]::placeholder { color: var(--ink-2); opacity: 1; }
+
+/* The chats, on the bare ground */
+nav { min-height: 0; padding: 14px 12px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 10px; }
+nav input { width: 100%; min-height: 36px; padding: 5px 11px; background: var(--field); border: 1px solid var(--line); border-radius: var(--round); user-select: text; }
+nav ul { overflow-y: auto; margin: 0 -4px; padding: 2px 4px; }
+nav li button { width: 100%; min-height: 36px; padding: 6px 10px; display: flex; align-items: center; gap: 8px; text-align: start; border: 0; border-radius: var(--round); background: none; cursor: pointer; }
+nav li button:hover { background: var(--hover); }
+nav li button[aria-current] { background: var(--panel); font-weight: 600; }
+nav li span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+nav .none { padding: 6px 10px; font-size: 14px; color: var(--ink-2); }
+nav > .ui-button[data-kind="quiet"] { margin-left: 0; justify-self: stretch; justify-content: start; }
+
+/* The open chat */
+main { min-width: 0; min-height: 0; margin-top: 14px; padding: 0 0 16px; background: var(--panel); border-top-left-radius: var(--round-panel); display: flex; flex-direction: column; }
+main > * { --side: max(22px, calc((100% - 760px) / 2)); padding-inline: var(--side); }
+main > .ui-problem { padding-inline: 12px; margin-inline: var(--side); }
+header { padding-block: 12px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 2px; }
+header h1 { flex: 1; min-width: 0; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+header .ui-button[data-kind="quiet"], .tools .ui-button { margin-left: 0; }
+header form { flex-basis: 100%; display: flex; align-items: end; gap: 8px; }
+header form .ui-button { min-height: 38px; flex: none; }
+header .ui-ask { flex-basis: 100%; }
+
+.start { flex: 1; min-height: 0; overflow: hidden; display: grid; justify-items: center; align-content: center; gap: 8px; text-align: center; }
+.start .ui-stone { margin-bottom: 10px; }
+.start .ui-button { margin-top: 8px; }
+.start .ui-hint { max-width: 44ch; }
+
+.conversation { flex: 1; min-height: 0; overflow-y: auto; padding-block: 8px 20px; scrollbar-width: thin; }
+.conversation ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.conversation ol > li { min-width: 0; }
+.conversation > .ui-problem { margin: 14px 0 10px; user-select: text; overflow-wrap: anywhere; }
+.mine { display: grid; justify-items: end; }
+.mine > p { max-width: min(85%, 62ch); padding: 9px 14px; background: var(--sky); border-radius: 16px 16px 5px 16px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+/* The icons, not the buttons around them, line up with the text. */
+.tools { min-height: 36px; margin-inline: -9px; display: flex; align-items: center; }
+.tools .ui-button { color: var(--ink-2); }
+.tools small { margin-left: 6px; font-size: 13px; color: var(--ink-2); }
+.tools b { margin-left: 10px; font-weight: 600; color: var(--danger); }
+
+/* Three stones set down one after the other while the AI thinks */
+.thinking { display: flex; align-items: flex-end; gap: 5px; min-height: 30px; color: var(--ink-2); font-size: 14px; }
+.thinking span { margin-left: 6px; line-height: 1; }
+.thinking i, nav li i { width: 10px; height: 13px; border-radius: 5px 5px 2px 2px; background: linear-gradient(107deg, var(--stone-dark) 0 37%, var(--stone-light) 37.4%); animation: stand 1.3s ease-in-out infinite; }
+.thinking i:nth-child(2) { animation-delay: 0.16s; }
+.thinking i:nth-child(3) { animation-delay: 0.32s; }
+@keyframes stand { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-5px); } }
+
+/* Words of an answer */
+.prose { line-height: 1.65; user-select: text; overflow-wrap: anywhere; }
+.prose > * + * { margin-top: 0.75em; }
+/* AIs end a line where they mean to, which Markdown alone would run together. */
+.prose p { white-space: pre-line; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 { font-size: 16.5px; font-weight: 700; line-height: 1.4; margin-top: 1.3em; }
+.prose h1 { font-size: 19px; }
+.prose h2 { font-size: 17.5px; }
+.prose > :first-child { margin-top: 0; }
+.prose ul, .prose ol { margin-bottom: 0; padding-left: 1.5em; display: block; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: 0.25em; }
+.prose li > p + * { margin-top: 0.5em; }
+.prose li:has(> input) { list-style: none; margin-left: -1.4em; }
+.prose a { color: var(--accent); }
+.prose blockquote { margin: 0.75em 0 0; padding-left: 14px; border-left: 3px solid var(--stone-light); color: var(--ink-2); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 1.2em; }
+.prose code { font-family: "Cascadia Code", Consolas, monospace; font-size: 0.9em; }
+.prose :not(pre) > code { padding: 1px 5px; border-radius: 5px; background: var(--sky); }
+.code { position: relative; }
+.code pre { margin: 0; padding: 13px 52px 13px 15px; overflow-x: auto; background: var(--sky); border-radius: 12px; line-height: 1.5; overflow-wrap: normal; scrollbar-width: thin; }
+.code .ui-button { position: absolute; top: 5px; right: 5px; margin: 0; background: var(--sky); }
+.wide { overflow-x: auto; }
+.prose table { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.prose th, .prose td { padding: 6px 12px; border-bottom: 1px solid var(--line); text-align: start; }
+.prose th { font-weight: 600; border-bottom-color: var(--stone-dark); }
+
+/* Where the user writes */
+.composer { margin-inline: var(--side); padding: 6px 8px 8px; background: var(--field); border: 1px solid var(--stone-dark); border-radius: 16px; display: grid; gap: 4px; }
+.composer:focus-within { border-color: var(--accent); }
+main > .ui-problem + .composer { margin-top: 10px; }
+.composer textarea { width: 100%; max-height: 36vh; padding: 6px 8px; border: 0; outline: none; background: none; }
+.composer select { field-sizing: content; min-width: 0; max-width: 60%; min-height: 36px; padding: 4px 8px; border: 0; border-radius: var(--round); background: none; color: var(--ink-2); cursor: pointer; text-overflow: ellipsis; }
+.composer select[hidden] { display: block; visibility: hidden; }
+.composer select:hover { background: var(--hover); }
+.composer option, .composer optgroup { background: var(--field); color: var(--ink); }
+.editing { padding: 2px 0 0 8px; display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; color: var(--ink-2); }
+
+.settings { flex: 1; min-height: 0; overflow-y: auto; padding-block: 18px; display: grid; align-content: start; justify-items: start; gap: 18px; }
+.settings > :not(.ui-button) { width: 100%; }
+.settings textarea { padding: 8px 11px; background: var(--field); border: 1px solid var(--stone-dark); border-radius: var(--round); }
+.settings .ui-choice label { flex: 0 1 140px; }
+.version { font-size: 13.5px; color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) { .thinking i, nav li i { animation: none; } }

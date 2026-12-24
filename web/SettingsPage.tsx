@@ -1,0 +1,38 @@
+import { Button, Choice, Hint, Switch } from "@noah/ui";
+import { useId, useState } from "react";
+import { api, type SelfUpdate, type Settings } from "./api";
+import type { T } from "./i18n";
+
+function selfText(self: SelfUpdate, t: T): string {
+  if (self.step === "failed") return t(`self.${self.reason}`);
+  if (self.step === "downloading") return t("self.downloading", { percent: self.percent });
+  if (self.step === "available" || self.step === "ready") return "";
+  return t(`self.${self.step}`);
+}
+
+export function SettingsPage({ settings, version, self, save, close, t }: {
+  settings: Settings; version: string; self: SelfUpdate; save: (part: Partial<Settings>) => void; close: () => void; t: T;
+}) {
+  const id = useId();
+  const [instructions, setInstructions] = useState(settings.instructions);
+  return (
+    <section className="settings">
+      <h1>{t("settings")}</h1>
+      <div className="ui-field">
+        <label htmlFor={id}>{t("instructions")}</label>
+        <textarea id={id} rows={5} value={instructions} aria-describedby={`${id}-hint`} onChange={(event) => setInstructions(event.target.value)} onBlur={() => { if (instructions !== settings.instructions) save({ instructions }); }} />
+        <Hint id={`${id}-hint`}>{t("instructionsHint")}</Hint>
+      </div>
+      <Choice label={t("language")} value={settings.language} options={[["th", "ไทย"], ["en", "English"]]} onPick={(language) => save({ language })} />
+      <Switch label={t("autoUpdate")} on={settings.autoUpdate} onChange={(autoUpdate) => save({ autoUpdate })} />
+      <div className="row">
+        <span className="version" role="status">{t("version", { version })} {selfText(self, t)}</span>
+        {self.step === "available" || self.step === "ready"
+          ? <Button kind="primary" onClick={() => void api.installUpdate()}>{t("update", { version: self.version })}</Button>
+          : <Button disabled={self.step === "checking" || self.step === "downloading"} onClick={() => void api.checkUpdate()}>{t("check")}</Button>}
+      </div>
+      <Hint>{t("privacy")}</Hint>
+      <Button onClick={close}>{t("back")}</Button>
+    </section>
+  );
+}
