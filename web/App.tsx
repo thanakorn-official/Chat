@@ -1,6 +1,6 @@
 import { Ask, Button, Field, Hint, IconButton, Problem as Wrong, Stone } from "@noah/ui";
 import { MessageCircle, Pencil, Trash2 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, onSaid, onSelfUpdate, type Chat, type Model, type Problem, type SelfUpdate, type Settings, type Summary, type Trouble } from "./api";
 import { Composer } from "./Composer";
 import { Conversation } from "./Conversation";
@@ -112,9 +112,11 @@ export function App() {
   const language = about?.settings.language;
   useEffect(() => { if (language) document.documentElement.lang = language; }, [language]);
 
+  // The same function until the language changes: what is drawn already is then left alone.
+  const t = useMemo(() => words(language ?? "th"), [language]);
+
   if (!about) return null;
   const { settings, version } = about;
-  const t = words(settings.language);
   const known = Array.isArray(models) ? models : [];
   const model = usable(known, settings.model);
   const fail = (error: Problem) => setProblem(error);

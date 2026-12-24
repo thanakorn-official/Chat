@@ -1,7 +1,7 @@
 import { Button, IconButton, Problem } from "@noah/ui";
 import { Pencil, RotateCw } from "lucide-react";
 import { useLayoutEffect, useRef } from "react";
-import type { Chat, Model } from "./api";
+import type { Chat, Message, Model } from "./api";
 import { CopyButton } from "./CopyButton";
 import type { T } from "./i18n";
 import { Markdown } from "./Markdown";
@@ -23,10 +23,12 @@ export function Conversation({ chat, live, problem, models, again, edit, t }: {
   useLayoutEffect(() => { if (follow.current && view.current) view.current.scrollTop = view.current.scrollHeight; }, [chat, live, problem]);
   const name = (id: string) => models.find((model) => model.id === id)?.name ?? id;
   const busy = live !== undefined;
+  // In one list, so that an answer that is done stays where it grew and is not drawn again.
+  const turns: Message[] = busy ? [...messages, { role: "assistant", content: live }] : messages;
   return (
     <div className="conversation" ref={view} onScroll={({ currentTarget: at }) => { follow.current = at.scrollHeight - at.scrollTop - at.clientHeight < NEAR; }}>
       <ol>
-        {messages.map((message, at) => message.role === "user"
+        {turns.map((message, at) => message.role === "user"
           ? (
             <li key={at} className="mine">
               <p>{message.content}</p>
@@ -36,20 +38,17 @@ export function Conversation({ chat, live, problem, models, again, edit, t }: {
               </div>
             </li>
           ) : (
-            <li key={at}>
-              <Markdown text={message.content} t={t} />
-              <div className="tools">
+            <li key={at} aria-busy={at === messages.length}>
+              {message.content
+                ? <Markdown text={message.content} t={t} />
+                : <p className="thinking" role="status"><i /><i /><i /><span>{t("thinking")}</span></p>}
+              {at < messages.length && <div className="tools">
                 <CopyButton t={t} text={() => message.content} />
                 {!busy && at === messages.length - 1 && <IconButton kind="quiet" icon={RotateCw} name={t("again")} onClick={again} />}
                 <small>{message.model && name(message.model)}{message.cut && <b>{t("cut")}</b>}</small>
-              </div>
+              </div>}
             </li>
           ))}
-        {busy && (
-          <li aria-busy="true">
-            {live ? <Markdown text={live} t={t} /> : <p className="thinking" role="status"><i /><i /><i /><span>{t("thinking")}</span></p>}
-          </li>
-        )}
       </ol>
       {problem && <Problem>{problem}</Problem>}
       {!busy && messages.at(-1)?.role === "user" && <Button icon={RotateCw} onClick={again}>{t("again")}</Button>}
