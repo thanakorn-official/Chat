@@ -11,8 +11,8 @@ const models = [
 test("models are listed under their provider", () => {
   const own = (name: string) => words("en")("own", { name });
   expect(grouped(models, own)).toEqual([
-    { name: "OpenRouter meta/llama", models: [models[0]] },
-    { name: "Claude Code", models: [{ id: "claude", name: "As set in Claude Code" }, models[2]] },
+    { provider: "openrouter", name: "OpenRouter meta/llama", models: [models[0]] },
+    { provider: "claude", name: "Claude Code", models: [{ id: "claude", name: "As set in Claude Code" }, { id: "claude/haiku", name: "Haiku" }] },
   ]);
 });
 

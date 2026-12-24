@@ -2,6 +2,11 @@
 
 ถาม AI เจ้าไหนก็ได้ในหน้าต่างเดียว เป็น Extension ของ [NOAH](https://github.com/thanakorn-official/NOAH) และใช้ AI ที่เชื่อมไว้ในนั้น
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/window-dark.png">
+  <img src="docs/window-light.png" alt="หน้าต่าง Chat: รายการแชต คำตอบที่มีตารางและโค้ด และช่องเลือกโมเดล" width="860">
+</picture>
+
 - ใช้บัญชี Claude Code, Codex หรือ Antigravity CLI ที่ลงชื่อเข้าใช้ไว้ หรือคีย์ API เจ้าใดก็ได้ที่ NOAH รองรับ
 - เปลี่ยนโมเดลระหว่างคุยได้ หยุดกลางคัน แก้ข้อความเดิม หรือให้ตอบใหม่ได้
 - แสดงตาราง รายการ และโค้ด คัดลอกได้ทีละส่วน

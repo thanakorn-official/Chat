@@ -1,10 +1,10 @@
 /** Where the user writes, and chooses who answers. */
-import { Button, IconButton } from "@noah/ui";
+import { Button, IconButton, Logo } from "@noah/ui";
 import { ArrowUp, Square, X } from "lucide-react";
 import { useLayoutEffect, useRef } from "react";
 import type { Model } from "./api";
 import type { T } from "./i18n";
-import { grouped } from "./models";
+import { grouped, providerOf } from "./models";
 
 export function Composer({ draft, setDraft, models, model, pick, busy, editing, cancelEdit, send, stop, t }: {
   draft: string; setDraft: (text: string) => void;
@@ -35,11 +35,15 @@ export function Composer({ draft, setDraft, models, model, pick, busy, editing, 
         }}
       />
       <div className="row">
-        <select aria-label={t("model")} value={model ?? ""} hidden={models.length === 0} onChange={(event) => pick(event.target.value)}>
+        {/* Where the window can draw its own list, the logos are in it too; elsewhere only the chosen one shows. */}
+        <label className="model" hidden={models.length === 0}>
+        {model && <Logo of={providerOf(model)} name={models.find((one) => one.id === model)?.name} size={18} />}
+        <select aria-label={t("model")} value={model ?? ""} onChange={(event) => pick(event.target.value)}>
           {grouped(models, (name) => t("own", { name })).map((group) => group.models.length === 1
-            ? group.models.map((one) => <option key={one.id} value={one.id}>{group.name}</option>)
-            : <optgroup key={group.name} label={group.name}>{group.models.map((one) => <option key={one.id} value={one.id}>{one.name}</option>)}</optgroup>)}
+            ? group.models.map((one) => <option key={one.id} value={one.id}><Logo of={group.provider} name={group.name} size={16} />{group.name}</option>)
+            : <optgroup key={group.name} label={group.name}>{group.models.map((one) => <option key={one.id} value={one.id}><Logo of={group.provider} name={group.name} size={16} />{one.name}</option>)}</optgroup>)}
         </select>
+        </label>
         {busy
           ? <Button icon={Square} onClick={stop}>{t("stop")}</Button>
           : <Button kind="primary" icon={ArrowUp} type="submit" disabled={!ready}>{t("send")}</Button>}

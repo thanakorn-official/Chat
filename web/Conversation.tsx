@@ -1,10 +1,11 @@
-import { Button, IconButton, Problem } from "@noah/ui";
+import { Button, IconButton, Logo, Problem } from "@noah/ui";
 import { Pencil, RotateCw } from "lucide-react";
 import { useLayoutEffect, useRef } from "react";
 import type { Chat, Message, Model } from "./api";
 import { CopyButton } from "./CopyButton";
 import type { T } from "./i18n";
 import { Markdown } from "./Markdown";
+import { providerOf } from "./models";
 
 /** This near the end, the view follows an answer as it grows. */
 const NEAR = 80;
@@ -45,7 +46,7 @@ export function Conversation({ chat, live, problem, models, again, edit, t }: {
               {at < messages.length && <div className="tools">
                 <CopyButton t={t} text={() => message.content} />
                 {!busy && at === messages.length - 1 && <IconButton kind="quiet" icon={RotateCw} name={t("again")} onClick={again} />}
-                <small>{message.model && name(message.model)}{message.cut && <b>{t("cut")}</b>}</small>
+                <small>{message.model && <><Logo of={providerOf(message.model)} name={name(message.model)} size={14} />{name(message.model)}</>}{message.cut && <b>{t("cut")}</b>}</small>
               </div>}
             </li>
           ))}
