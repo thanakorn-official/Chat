@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "NOAH Chat",
+  "productName": "Chat",
   "mainBinaryName": "noah-chat",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "identifier": "app.noah.chat",
   "build": {
     "beforeDevCommand": "pnpm vite",
@@ -20,8 +20,11 @@
   },
   "bundle": {
     "active": true,
+    "publisher": "Thanakorn Ruenayu",
+    "copyright": "© 2026 Thanakorn Ruenayu (github.com/thanakorn-official)",
     "targets": ["nsis"],
     "createUpdaterArtifacts": true,
+    "windows": { "nsis": { "installerHooks": "installer.nsh" } },
     "resources": { "../LICENSE": "LICENSE.txt" },
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"]
   },

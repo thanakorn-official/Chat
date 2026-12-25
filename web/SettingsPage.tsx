@@ -1,4 +1,4 @@
-import { Button, Choice, Hint, Switch } from "@noah/ui";
+import { Button, Choice, Credit, Hint, Switch } from "@noah/ui";
 import { useId, useState } from "react";
 import { api, type SelfUpdate, type Settings } from "./api";
 import type { T } from "./i18n";
@@ -33,6 +33,7 @@ export function SettingsPage({ settings, version, self, save, close, t }: {
       </div>
       <Hint>{t("privacy")}</Hint>
       <Button onClick={close}>{t("back")}</Button>
+      <Credit />
     </section>
   );
 }

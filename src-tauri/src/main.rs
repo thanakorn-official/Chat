@@ -1,5 +1,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-//! NOAH Chat: one window to ask any AI that NOAH is connected to.
+//! Chat: one window to ask any AI that NOAH is connected to.
 
 mod chats;
 mod noah;
@@ -303,7 +303,7 @@ fn main() {
             }
         })
         .run(tauri::generate_context!())
-        .expect("NOAH Chat could not start");
+        .expect("Chat could not start");
 }
 
 #[cfg(test)]

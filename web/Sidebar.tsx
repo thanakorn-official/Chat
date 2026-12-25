@@ -1,4 +1,4 @@
-import { Button } from "@noah/ui";
+import { Button, Moai } from "@noah/ui";
 import { Plus, Settings as Gear } from "lucide-react";
 import type { Summary } from "./api";
 import type { T } from "./i18n";
@@ -9,6 +9,7 @@ export function Sidebar({ chats, open, busy, search, setSearch, pick, create, se
 }) {
   return (
     <nav>
+      <header><Moai of="chat" size={34} />Chat</header>
       <Button icon={Plus} onClick={create}>{t("new")}</Button>
       <input type="search" value={search} placeholder={t("search")} aria-label={t("search")} onChange={(event) => setSearch(event.target.value)} />
       <ul>

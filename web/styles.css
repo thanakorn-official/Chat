@@ -8,7 +8,8 @@ textarea { font: inherit; color: inherit; resize: none; user-select: text; }
 textarea::placeholder, input[type="search"]::placeholder { color: var(--ink-2); opacity: 1; }
 
 /* The chats, on the bare ground */
-nav { min-height: 0; padding: 14px 12px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 10px; }
+nav { min-height: 0; padding: 14px 12px; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto; gap: 10px; }
+nav header { display: flex; align-items: center; gap: 9px; padding: 0 2px; font-size: 17px; font-weight: 700; }
 nav input { width: 100%; min-height: 36px; padding: 5px 11px; background: var(--field); border: 1px solid var(--line); border-radius: var(--round); user-select: text; }
 nav ul { overflow-y: auto; margin: 0 -4px; padding: 2px 4px; }
 nav li button { width: 100%; min-height: 36px; padding: 6px 10px; display: flex; align-items: center; gap: 8px; text-align: start; border: 0; border-radius: var(--round); background: none; cursor: pointer; }
@@ -30,7 +31,7 @@ header form .ui-button { min-height: 38px; flex: none; }
 header .ui-ask { flex-basis: 100%; }
 
 .start { flex: 1; min-height: 0; overflow: hidden; display: grid; justify-items: center; align-content: center; gap: 8px; text-align: center; }
-.start .ui-stone { margin-bottom: 10px; }
+.start .ui-moai { margin-bottom: 6px; }
 .start .ui-button { margin-top: 8px; }
 .start .ui-hint { max-width: 44ch; }
 

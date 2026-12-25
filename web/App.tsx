@@ -1,5 +1,5 @@
-import { Ask, Button, Field, Hint, IconButton, Problem as Wrong, Stone } from "@noah/ui";
-import { MessageCircle, Pencil, Trash2 } from "lucide-react";
+import { Ask, Button, Field, Hint, IconButton, Moai, Problem as Wrong } from "@noah/ui";
+import { Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, onSaid, onSelfUpdate, type Chat, type Model, type Problem, type SelfUpdate, type Settings, type Summary, type Trouble } from "./api";
 import { Composer } from "./Composer";
@@ -29,9 +29,8 @@ function Head({ chat, rename, remove, t }: { chat: Chat; rename: (title: string)
         </form>
       )}
       {doing === "remove" && (
-        <Ask danger text={t("removeAsk")}>
+        <Ask danger text={t("removeAsk")} close={{ name: t("dismiss"), run: () => setDoing(null) }}>
           <Button kind="danger" onClick={remove}>{t("remove")}</Button>
-          <Button onClick={() => setDoing(null)}>{t("cancel")}</Button>
         </Ask>
       )}
     </header>
@@ -152,7 +151,7 @@ export function App() {
       />
       <main>
         {inSettings
-          ? <>{problem && <Wrong>{problems[settings.language][problem]}</Wrong>}<SettingsPage settings={settings} version={version} self={self} save={save} close={() => setInSettings(false)} t={t} /></>
+          ? <>{problem && <Wrong close={{ name: t("dismiss"), run: () => setProblem(null) }}>{problems[settings.language][problem]}</Wrong>}<SettingsPage settings={settings} version={version} self={self} save={save} close={() => setInSettings(false)} t={t} /></>
           : (
             <>
               {chat && <Head key={`head ${chat.id}`} chat={chat} rename={(title) => void api.rename(chat.id, title).then((next) => { setChat(next); return list(); }, fail)} remove={remove} t={t} />}
@@ -160,13 +159,13 @@ export function App() {
                 ? <Conversation chat={chat} live={live[chat.id]} problem={trouble ? troubleText(trouble, settings.language) : null} models={known} again={again} edit={(at) => { setEditing(at); setDraft(chat.messages[at]?.content ?? ""); }} t={t} />
                 : (
                   <div className="start">
-                    <Stone state={ready || models === null ? "whole" : "outline"}><MessageCircle size={34} strokeWidth={1.75} /></Stone>
+                    <Moai of="chat" size={148} state={ready || models === null ? "whole" : "ghost"} />
                     <h1>{t(ready || models === null ? "ask" : models === "away" ? "away" : "noModel")}</h1>
                     <Hint>{t(ready || models === null ? "askHint" : models === "away" ? "awayHint" : "noModelHint")}</Hint>
                     {models !== null && !ready && <Button kind="primary" onClick={() => void api.openNoah().catch(fail)}>{t("openNoah")}</Button>}
                   </div>
                 )}
-              {problem && <Wrong>{problems[settings.language][problem]}</Wrong>}
+              {problem && <Wrong close={{ name: t("dismiss"), run: () => setProblem(null) }}>{problems[settings.language][problem]}</Wrong>}
               <Composer
                 key={`write ${key}`} draft={draft} setDraft={setDraft} models={known} model={model} pick={(id) => save({ model: id })}
                 busy={chat !== null && live[chat.id] !== undefined} editing={editing !== null} cancelEdit={() => { setEditing(null); setDraft(""); }}
