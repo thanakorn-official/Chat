@@ -2208,7 +2208,7 @@ dependencies = [
 
 [[package]]
 name = "noah-chat"
-version = "1.2.0"
+version = "1.2.1"
 dependencies = [
  "axum",
  "noah-kit",
@@ -2227,8 +2227,8 @@ dependencies = [
 
 [[package]]
 name = "noah-kit"
-version = "0.5.1"
-source = "git+https://github.com/thanakorn-official/NOAH?rev=66651e85edfe35d0d28975a71b9110ede91f7873#66651e85edfe35d0d28975a71b9110ede91f7873"
+version = "0.8.1"
+source = "git+https://github.com/thanakorn-official/NOAH?rev=f6617b98a117bac12d052bb82e72a7447fbb9c38#f6617b98a117bac12d052bb82e72a7447fbb9c38"
 dependencies = [
  "serde",
  "serde_json",

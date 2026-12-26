@@ -8,11 +8,12 @@ use chats::{Chat, Chats, Summary};
 use noah::{Model, Noah, Trouble};
 use noah_kit::files;
 use noah_kit::selfupdate::{self, After, SelfUpdate, State};
+use noah_kit::window;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
-use tauri::{AppHandle, Emitter, Manager, WindowEvent};
+use tauri::{AppHandle, Emitter, Manager, WebviewWindowBuilder, WindowEvent};
 use tokio::sync::Notify;
 
 const EVENT: &str = "chat://answer";
@@ -293,6 +294,9 @@ fn main() {
                 noah: Noah::here(),
                 busy: Mutex::default(),
             });
+            for config in &app.config().app.windows {
+                window::open(|| WebviewWindowBuilder::from_config(app, config)?.build())?;
+            }
             selfupdate::watch(app, auto_update);
             Ok(())
         })
