@@ -3,8 +3,9 @@
 
 mod chats;
 mod noah;
+mod tools;
 
-use chats::{Chat, Chats, Summary};
+use chats::{Chat, Chats, Summary, Wanted};
 use noah::{Model, Noah, Trouble};
 use noah_kit::files;
 use noah_kit::selfupdate::{self, After, SelfUpdate, State};
@@ -12,9 +13,11 @@ use noah_kit::window;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use tauri::{AppHandle, Emitter, Manager, WebviewWindowBuilder, WindowEvent};
-use tokio::sync::Notify;
+use tokio::sync::{Notify, oneshot};
+use tools::{Call, Did, Reply};
 
 const EVENT: &str = "chat://answer";
 const NOAH_PAGE: &str = "https://github.com/thanakorn-official/NOAH/releases/latest";
@@ -52,6 +55,8 @@ struct Settings {
     instructions: String,
     /// The model last chosen.
     model: Option<String>,
+    /// Whether AIs that can may work with files.
+    files: bool,
 }
 
 impl Default for Settings {
@@ -61,6 +66,7 @@ impl Default for Settings {
             auto_update: true,
             instructions: String::new(),
             model: None,
+            files: false,
         }
     }
 }
@@ -72,6 +78,9 @@ struct Desk {
     noah: Noah,
     /// The chats being answered, and how to stop each.
     busy: Mutex<HashMap<String, Arc<Notify>>>,
+    /// The chats that wait for a yes or no of the user, each with the number of the question.
+    asked: Mutex<HashMap<String, (u64, oneshot::Sender<Reply>)>>,
+    count: AtomicU64,
 }
 
 type Known<'a> = tauri::State<'a, Desk>;
@@ -84,11 +93,29 @@ struct Overview {
 
 /// How an answer goes on, for the window.
 #[derive(Clone, Serialize)]
-#[serde(tag = "step", rename_all = "camelCase")]
+#[serde(
+    tag = "step",
+    rename_all = "camelCase",
+    rename_all_fields = "camelCase"
+)]
 enum Step<'a> {
-    Words { text: &'a str },
+    Words {
+        text: &'a str,
+    },
+    Did {
+        did: &'a Did,
+    },
+    /// The user has to say yes or no.
+    Asks {
+        number: u64,
+        tool: &'a str,
+        args: &'a serde_json::Value,
+        each_time: bool,
+    },
     Done,
-    Failed { trouble: Trouble },
+    Failed {
+        trouble: Trouble,
+    },
 }
 
 #[derive(Clone, Serialize)]
@@ -138,22 +165,27 @@ fn say(
     text: String,
     at: Option<usize>,
     model: String,
+    files: bool,
 ) -> Answer<Chat> {
     let id = id.as_deref();
-    start(&app, &desk, id, model, || desk.chats.say(id, &text, at))
+    start(&app, &desk, id, (model, files), || {
+        desk.chats.say(id, &text, at)
+    })
 }
 
 /// Asks for another answer to the last message.
 #[tauri::command(async)]
-fn again(app: AppHandle, desk: Known<'_>, id: String, model: String) -> Answer<Chat> {
-    start(&app, &desk, Some(&id), model, || desk.chats.take_back(&id))
+fn again(app: AppHandle, desk: Known<'_>, id: String, model: String, files: bool) -> Answer<Chat> {
+    start(&app, &desk, Some(&id), (model, files), || {
+        desk.chats.take_back(&id)
+    })
 }
 
 fn start(
     app: &AppHandle,
     desk: &Desk,
     id: Option<&str>,
-    model: String,
+    (model, files): (String, bool),
     change: impl FnOnce() -> std::io::Result<Chat>,
 ) -> Answer<Chat> {
     let (chat, stop) = {
@@ -174,11 +206,33 @@ fn start(
             let _ = app.emit(EVENT, Said { chat, step });
         };
         let instructions = lock(&desk.settings).instructions.clone();
-        let hear = |text: &str| tell(Step::Words { text });
-        let answer = desk
-            .chats
-            .answer(&desk.noah, &asked, &model, &instructions, &stop, hear);
-        let ended = answer.await;
+        let hear = |step: chats::Step| {
+            tell(match step {
+                chats::Step::Words(text) => Step::Words { text },
+                chats::Step::Did(did) => Step::Did { did },
+            })
+        };
+        let user = |call: &Call| {
+            let (say, reply) = oneshot::channel();
+            let number = desk.count.fetch_add(1, Ordering::Relaxed);
+            lock(&desk.asked).insert(chat.into(), (number, say));
+            tell(Step::Asks {
+                number,
+                tool: &call.name,
+                args: call.args.as_ref().unwrap_or(&serde_json::Value::Null),
+                each_time: tools::each_time(&call.name),
+            });
+            reply
+        };
+        let wanted = Wanted {
+            chat: &asked,
+            model: &model,
+            instructions: &instructions,
+            files,
+            stop: &stop,
+        };
+        let ended = desk.chats.answer(&desk.noah, wanted, &user, hear).await;
+        lock(&desk.asked).remove(chat);
         lock(&desk.busy).remove(chat);
         tell(match ended {
             Ok(()) => Step::Done,
@@ -186,6 +240,25 @@ fn start(
         });
     });
     Ok(chat)
+}
+
+/// The user's yes or no to the question with this number. An older question gets nothing from it.
+#[tauri::command]
+fn decide(desk: Known<'_>, id: String, number: u64, reply: Reply) {
+    let mut asked = lock(&desk.asked);
+    if asked
+        .get(&id)
+        .is_some_and(|(current, _)| *current == number)
+        && let Some((_, say)) = asked.remove(&id)
+    {
+        let _ = say.send(reply);
+    }
+}
+
+/// Whether NOAH lets AIs at any files.
+#[tauri::command]
+async fn files_open(desk: Known<'_>) -> Result<bool, Trouble> {
+    desk.noah.files_open().await
 }
 
 #[tauri::command]
@@ -275,6 +348,8 @@ fn main() {
             say,
             again,
             stop,
+            decide,
+            files_open,
             rename_chat,
             remove_chat,
             open_noah,
@@ -293,6 +368,8 @@ fn main() {
                 chats: Chats::new(data.join("chats")),
                 noah: Noah::here(),
                 busy: Mutex::default(),
+                asked: Mutex::default(),
+                count: AtomicU64::default(),
             });
             for config in &app.config().app.windows {
                 window::open(|| WebviewWindowBuilder::from_config(app, config)?.build())?;

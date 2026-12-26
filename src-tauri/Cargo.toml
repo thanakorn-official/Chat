@@ -1,7 +1,7 @@
 [package]
 name = "noah-chat"
 description = "Ask any AI that NOAH is connected to, from one window"
-version = "1.2.1"
+version = "1.3.0"
 edition = "2024"
 license = "MIT"
 rust-version = "1.92"

@@ -60,22 +60,22 @@ Source: https://github.com/marshallpierce/rust-base64
 LICENSE-APACHE: text 8
 LICENSE-MIT: text 12
 
---- bit-set 0.11.1
-License: Apache-2.0 OR MIT
-Source: https://github.com/contain-rs/bit-vec
-LICENSE-APACHE: text 13
-LICENSE-MIT: text 14
-
---- bit-vec 0.10.2
-License: Apache-2.0 OR MIT
-Source: https://github.com/contain-rs/bit-vec
-LICENSE-APACHE: text 13
-LICENSE-MIT: text 14
-
 --- bitflags 2.13.2
 License: MIT OR Apache-2.0
 Source: https://github.com/bitflags/bitflags
 LICENSE-APACHE: text 8
+LICENSE-MIT: text 13
+
+--- bit-set 0.11.1
+License: Apache-2.0 OR MIT
+Source: https://github.com/contain-rs/bit-vec
+LICENSE-APACHE: text 14
+LICENSE-MIT: text 15
+
+--- bit-vec 0.10.2
+License: Apache-2.0 OR MIT
+Source: https://github.com/contain-rs/bit-vec
+LICENSE-APACHE: text 14
 LICENSE-MIT: text 15
 
 --- block-buffer 0.12.3
@@ -152,18 +152,18 @@ Source: https://github.com/RustCrypto/stream-ciphers
 LICENSE-APACHE: text 16
 LICENSE-MIT: text 25
 
---- const-oid 0.10.3
-License: Apache-2.0 OR MIT
-Source: https://github.com/RustCrypto/formats
-LICENSE-APACHE: text 16
-LICENSE-MIT: text 26
-
 --- constant_time_eq 0.6.2
 License: CC0-1.0 OR MIT-0 OR Apache-2.0
 Source: https://codeberg.org/cesarb/constant_time_eq
 LICENSE-APACHE: text 7
-LICENSE-CC0: text 27
-LICENSE-MIT0: text 28
+LICENSE-CC0: text 26
+LICENSE-MIT0: text 27
+
+--- const-oid 0.10.3
+License: Apache-2.0 OR MIT
+Source: https://github.com/RustCrypto/formats
+LICENSE-APACHE: text 16
+LICENSE-MIT: text 28
 
 --- cookie 0.18.4
 License: MIT OR Apache-2.0
@@ -175,7 +175,7 @@ LICENSE-MIT: text 30
 License: MIT OR Apache-2.0
 Source: https://github.com/RustCrypto/utils
 LICENSE-APACHE: text 16
-LICENSE-MIT: text 26
+LICENSE-MIT: text 28
 
 --- crc32fast 1.5.6
 License: MIT OR Apache-2.0
@@ -298,7 +298,7 @@ LICENSE: text 47
 --- dunce 1.0.5
 License: CC0-1.0 OR MIT-0 OR Apache-2.0
 Source: https://gitlab.com/kornelski/dunce
-LICENSE: text 27
+LICENSE: text 26
 
 --- dyn-clone 1.0.20
 License: MIT OR Apache-2.0
@@ -417,7 +417,7 @@ LICENSE-MIT: text 60
 License: MIT OR Apache-2.0
 Source: https://github.com/rust-lang/glob
 LICENSE-APACHE: text 8
-LICENSE-MIT: text 15
+LICENSE-MIT: text 13
 
 --- hashbrown 0.12.3
 License: MIT OR Apache-2.0
@@ -449,21 +449,21 @@ Source: https://github.com/hyperium/http
 LICENSE-APACHE: text 64
 LICENSE-MIT: text 65
 
---- http-body 1.1.0
-License: MIT
-Source: https://github.com/hyperium/http-body
-LICENSE: text 66
-
---- http-body-util 0.1.5
-License: MIT
-Source: https://github.com/hyperium/http-body
-LICENSE: text 66
-
 --- httparse 1.10.1
 License: MIT OR Apache-2.0
 Source: https://github.com/seanmonstar/httparse
 LICENSE-APACHE: text 8
-LICENSE-MIT: text 67
+LICENSE-MIT: text 66
+
+--- http-body 1.1.0
+License: MIT
+Source: https://github.com/hyperium/http-body
+LICENSE: text 67
+
+--- http-body-util 0.1.5
+License: MIT
+Source: https://github.com/hyperium/http-body
+LICENSE: text 67
 
 --- httpdate 1.0.4
 License: MIT OR Apache-2.0
@@ -625,7 +625,7 @@ LICENSE-MIT: text 89
 License: MIT OR Apache-2.0
 Source: https://github.com/rust-lang/log
 LICENSE-APACHE: text 8
-LICENSE-MIT: text 15
+LICENSE-MIT: text 13
 
 --- lru-slab 0.1.3
 License: MIT OR Apache-2.0 OR Zlib
@@ -710,7 +710,7 @@ LICENSE-MIT: text 104
 License: MIT OR Apache-2.0
 Source: https://github.com/rust-num/num-traits
 LICENSE-APACHE: text 8
-LICENSE-MIT: text 15
+LICENSE-MIT: text 13
 
 --- once_cell 1.21.4
 License: MIT OR Apache-2.0
@@ -872,19 +872,19 @@ LICENSE-ZLIB.md: text 124
 License: MIT OR Apache-2.0
 Source: https://github.com/rust-lang/regex
 LICENSE-APACHE: text 8
-LICENSE-MIT: text 15
+LICENSE-MIT: text 13
 
 --- regex-automata 0.4.19
 License: MIT OR Apache-2.0
 Source: https://github.com/rust-lang/regex
 LICENSE-APACHE: text 8
-LICENSE-MIT: text 15
+LICENSE-MIT: text 13
 
 --- regex-syntax 0.8.12
 License: MIT OR Apache-2.0
 Source: https://github.com/rust-lang/regex
 LICENSE-APACHE: text 8
-LICENSE-MIT: text 15
+LICENSE-MIT: text 13
 
 --- reqwest 0.13.5
 License: MIT OR Apache-2.0
@@ -1004,6 +1004,12 @@ Source: https://github.com/toml-rs/toml
 LICENSE-APACHE: text 137
 LICENSE-MIT: text 138
 
+--- serde-untagged 0.1.9
+License: MIT OR Apache-2.0
+Source: https://github.com/dtolnay/serde-untagged
+LICENSE-APACHE: text 7
+LICENSE-MIT: text 3
+
 --- serde_with 3.25.0
 License: MIT OR Apache-2.0
 Source: https://github.com/jonasbb/serde_with/
@@ -1015,12 +1021,6 @@ License: MIT OR Apache-2.0
 Source: https://github.com/jonasbb/serde_with/
 LICENSE-APACHE: text 8
 LICENSE-MIT: text 139
-
---- serde-untagged 0.1.9
-License: MIT OR Apache-2.0
-Source: https://github.com/dtolnay/serde-untagged
-LICENSE-APACHE: text 7
-LICENSE-MIT: text 3
 
 --- serialize-to-javascript 0.1.2
 License: MIT OR Apache-2.0
@@ -1377,16 +1377,16 @@ License: MIT
 Source: https://github.com/denoland/rust-urlpattern
 LICENSE: text 174
 
---- utf_types 1.0.0
+--- utf8_iter 1.1.0
 License: Apache-2.0 OR MIT
-Source: https://github.com/hsivonen/utf_types
+Source: https://github.com/hsivonen/utf8_iter
 COPYRIGHT: text 175
 LICENSE-APACHE: text 90
 LICENSE-MIT: text 176
 
---- utf8_iter 1.1.0
+--- utf_types 1.0.0
 License: Apache-2.0 OR MIT
-Source: https://github.com/hsivonen/utf8_iter
+Source: https://github.com/hsivonen/utf_types
 COPYRIGHT: text 177
 LICENSE-APACHE: text 90
 LICENSE-MIT: text 176
@@ -1441,138 +1441,138 @@ Source: https://github.com/BurntSushi/winapi-util
 COPYING: text 4
 LICENSE-MIT: text 134
 
---- window-vibrancy 0.8.1
-License: Apache-2.0 OR MIT
-Source: https://github.com/tauri-apps/tauri-plugin-vibrancy
-LICENSE-APACHE: text 8
-LICENSE-MIT: text 182
-LICENSE.spdx: text 183
-
 --- windows 0.62.2
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
-
---- windows_x86_64_msvc 0.52.6
-License: MIT OR Apache-2.0
-Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-collections 0.3.2
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-core 0.62.2
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-future 0.3.2
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-implement 0.60.2
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-interface 0.59.3
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-link 0.2.1
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-link 0.101.0
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-numerics 0.3.1
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-registry 0.101.0
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-result 0.4.1
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-result 0.101.0
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-strings 0.5.1
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-strings 0.101.0
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-sys 0.59.0
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-sys 0.61.2
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-sys 0.101.0
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-targets 0.52.6
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-threading 0.2.1
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
 
 --- windows-version 0.1.7
 License: MIT OR Apache-2.0
 Source: https://github.com/microsoft/windows-rs
-license-apache-2.0: text 184
-license-mit: text 185
+license-apache-2.0: text 182
+license-mit: text 183
+
+--- windows_x86_64_msvc 0.52.6
+License: MIT OR Apache-2.0
+Source: https://github.com/microsoft/windows-rs
+license-apache-2.0: text 182
+license-mit: text 183
+
+--- window-vibrancy 0.8.1
+License: Apache-2.0 OR MIT
+Source: https://github.com/tauri-apps/tauri-plugin-vibrancy
+LICENSE-APACHE: text 8
+LICENSE-MIT: text 184
+LICENSE.spdx: text 185
 
 --- winnow 1.0.5
 License: MIT
@@ -1662,15 +1662,440 @@ LICENSE-MIT: text 3
 npm packages in Chat's window (109)
 ==============================================================================
 
+--- bail 2.0.2
+License: MIT
+Source: https://github.com/wooorm/bail#readme
+license: text 193
+
+--- ccount 2.0.1
+License: MIT
+Source: https://github.com/wooorm/ccount#readme
+license: text 193
+
+--- character-entities 2.0.2
+License: MIT
+Source: https://github.com/wooorm/character-entities#readme
+license: text 193
+
+--- character-entities-html4 2.1.0
+License: MIT
+Source: https://github.com/wooorm/character-entities-html4#readme
+license: text 193
+
+--- character-entities-legacy 3.0.0
+License: MIT
+Source: https://github.com/wooorm/character-entities-legacy#readme
+license: text 193
+
+--- character-reference-invalid 2.0.1
+License: MIT
+Source: https://github.com/wooorm/character-reference-invalid#readme
+license: text 193
+
+--- comma-separated-tokens 2.0.3
+License: MIT
+Source: https://github.com/wooorm/comma-separated-tokens#readme
+license: text 194
+
+--- csstype 3.2.4
+License: MIT
+Source: https://github.com/frenic/csstype#readme
+LICENSE: text 195
+
+--- debug 4.4.3
+License: MIT
+Source: https://github.com/debug-js/debug#readme
+LICENSE: text 196
+
+--- decode-named-character-reference 1.3.0
+License: MIT
+Source: https://github.com/wooorm/decode-named-character-reference#readme
+license: text 197
+
+--- dequal 2.0.3
+License: MIT
+Source: https://github.com/lukeed/dequal#readme
+license: text 198
+
+--- devlop 1.1.0
+License: MIT
+Source: https://github.com/wooorm/devlop#readme
+license: text 199
+
+--- escape-string-regexp 5.0.0
+License: MIT
+Source: https://github.com/sindresorhus/escape-string-regexp#readme
+license: text 200
+
+--- estree-util-is-identifier-name 3.0.0
+License: MIT
+Source: https://github.com/syntax-tree/estree-util-is-identifier-name#readme
+license: text 201
+
+--- extend 3.0.2
+License: MIT
+Source: https://github.com/justmoon/node-extend#readme
+LICENSE: text 202
+
 --- @fontsource-variable/anuphan 5.3.1
 License: OFL-1.1
 Source: https://fontsource.org/fonts/anuphan
-LICENSE: text 193
+LICENSE: text 203
+
+--- hast-util-to-jsx-runtime 2.3.7
+License: MIT
+Source: https://github.com/syntax-tree/hast-util-to-jsx-runtime#readme
+license: text 197
+
+--- hast-util-whitespace 3.0.0
+License: MIT
+Source: https://github.com/syntax-tree/hast-util-whitespace#readme
+license: text 194
+
+--- html-url-attributes 3.0.1
+License: MIT
+Source: https://github.com/rehypejs/rehype-minify/tree/main#readme
+license: text 204
+
+--- inline-style-parser 0.2.10
+License: MIT
+Source: https://github.com/remarkablemark/inline-style-parser#readme
+LICENSE: text 205
+
+--- is-alphabetical 2.0.1
+License: MIT
+Source: https://github.com/wooorm/is-alphabetical#readme
+license: text 194
+
+--- is-alphanumerical 2.0.1
+License: MIT
+Source: https://github.com/wooorm/is-alphanumerical#readme
+license: text 194
+
+--- is-decimal 2.0.1
+License: MIT
+Source: https://github.com/wooorm/is-decimal#readme
+license: text 194
+
+--- is-hexadecimal 2.0.1
+License: MIT
+Source: https://github.com/wooorm/is-hexadecimal#readme
+license: text 194
+
+--- is-plain-obj 4.1.0
+License: MIT
+Source: https://github.com/sindresorhus/is-plain-obj#readme
+license: text 200
+
+--- longest-streak 3.1.0
+License: MIT
+Source: https://github.com/wooorm/longest-streak#readme
+license: text 206
+
+--- lucide-react 1.96.0
+License: ISC
+Source: https://lucide.dev
+LICENSE: text 207
+
+--- markdown-table 3.1.0
+License: MIT
+Source: https://github.com/wooorm/markdown-table#readme
+license: text 197
+
+--- mdast-util-find-and-replace 3.0.5
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-find-and-replace#readme
+license: text 197
+
+--- mdast-util-from-markdown 2.1.0
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-from-markdown#readme
+license: text 197
+
+--- mdast-util-gfm 3.1.0
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-gfm#readme
+license: text 197
+
+--- mdast-util-gfm-autolink-literal 2.1.2
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-gfm-autolink-literal#readme
+license: text 197
+
+--- mdast-util-gfm-footnote 2.1.0
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-gfm-footnote#readme
+license: text 197
+
+--- mdast-util-gfm-strikethrough 2.0.1
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-gfm-strikethrough#readme
+license: text 197
+
+--- mdast-util-gfm-table 2.0.1
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-gfm-table#readme
+license: text 197
+
+--- mdast-util-gfm-task-list-item 2.0.1
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-gfm-task-list-item#readme
+license: text 197
+
+--- mdast-util-mdx-expression 2.0.1
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-mdx-expression#readme
+license: text 201
+
+--- mdast-util-mdxjs-esm 2.0.1
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-mdxjs-esm#readme
+license: text 201
+
+--- mdast-util-mdx-jsx 3.2.2
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-mdx-jsx#readme
+license: text 197
+
+--- mdast-util-phrasing 4.1.0
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-phrasing#readme
+license: text 208
+
+--- mdast-util-to-hast 13.2.2
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-to-hast#readme
+license: text 197
+
+--- mdast-util-to-markdown 2.2.6
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-to-markdown#readme
+license: text 197
+
+--- mdast-util-to-string 4.0.0
+License: MIT
+Source: https://github.com/syntax-tree/mdast-util-to-string#readme
+license: text 193
+
+--- micromark 4.0.3
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-core-commonmark 2.0.4
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-extension-gfm 3.0.0
+License: MIT
+Source: https://github.com/micromark/micromark-extension-gfm#readme
+license: text 201
+
+--- micromark-extension-gfm-autolink-literal 2.1.0
+License: MIT
+Source: https://github.com/micromark/micromark-extension-gfm-autolink-literal#readme
+license: text 201
+
+--- micromark-extension-gfm-footnote 2.1.0
+License: MIT
+Source: https://github.com/micromark/micromark-extension-gfm-footnote#readme
+license: text 209
+
+--- micromark-extension-gfm-strikethrough 2.1.0
+License: MIT
+Source: https://github.com/micromark/micromark-extension-gfm-strikethrough#readme
+license: text 201
+
+--- micromark-extension-gfm-table 2.1.2
+License: MIT
+Source: https://github.com/micromark/micromark-extension-gfm-table#readme
+license: text 197
+
+--- micromark-extension-gfm-tagfilter 2.0.0
+License: MIT
+Source: https://github.com/micromark/micromark-extension-gfm-tagfilter#readme
+license: text 201
+
+--- micromark-extension-gfm-task-list-item 2.1.0
+License: MIT
+Source: https://github.com/micromark/micromark-extension-gfm-task-list-item#readme
+license: text 201
+
+--- micromark-factory-destination 2.0.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-factory-label 2.0.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-factory-space 2.1.0
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-factory-title 2.0.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-factory-whitespace 2.0.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-character 2.1.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-chunked 2.0.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-classify-character 2.0.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-combine-extensions 2.0.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-decode-numeric-character-reference 2.0.2
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-decode-string 2.0.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-edit-map 1.0.0
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-encode 2.0.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-html-tag-name 2.0.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-normalize-identifier 2.0.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-resolve-all 2.0.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-sanitize-uri 2.0.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-subtokenize 2.1.0
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-symbol 2.0.1
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- micromark-util-types 2.0.3
+License: MIT
+Source: https://github.com/micromark/micromark/tree/main#readme
+license: text 197
+
+--- ms 2.1.3
+License: MIT
+Source: https://github.com/vercel/ms#readme
+license.md: text 210
 
 --- @noah/ui 0.6.0
 License: MIT
-LICENSE: text 194
-NOTICE.txt: text 195
+LICENSE: text 211
+NOTICE.txt: text 212
+
+--- parse-entities 4.0.2
+License: MIT
+Source: https://github.com/wooorm/parse-entities#readme
+license: text 213
+
+--- property-information 7.2.0
+License: MIT
+Source: https://github.com/wooorm/property-information#readme
+license: text 213
+
+--- react 19.3.1
+License: MIT
+Source: https://react.dev/
+LICENSE: text 214
+
+--- react-dom 19.3.1
+License: MIT
+Source: https://react.dev/
+LICENSE: text 214
+
+--- react-markdown 10.1.0
+License: MIT
+Source: https://github.com/remarkjs/react-markdown#readme
+license: text 215
+
+--- remark-gfm 4.0.1
+License: MIT
+Source: https://github.com/remarkjs/remark-gfm#readme
+license: text 197
+
+--- remark-parse 11.0.0
+License: MIT
+Source: https://remark.js.org
+license: text 216
+
+--- remark-rehype 11.1.2
+License: MIT
+Source: https://github.com/remarkjs/remark-rehype#readme
+license: text 197
+
+--- remark-stringify 11.0.0
+License: MIT
+Source: https://remark.js.org
+license: text 216
+
+--- scheduler 0.28.0
+License: MIT
+Source: https://react.dev/
+LICENSE: text 214
+
+--- space-separated-tokens 2.0.2
+License: MIT
+Source: https://github.com/wooorm/space-separated-tokens#readme
+license: text 194
+
+--- stringify-entities 4.0.5
+License: MIT
+Source: https://github.com/wooorm/stringify-entities#readme
+license: text 213
+
+--- style-to-object 2.0.3
+License: MIT
+Source: https://github.com/remarkablemark/style-to-object#readme
+LICENSE: text 217
 
 --- @tauri-apps/api 2.13.0
 License: Apache-2.0 OR MIT
@@ -1678,490 +2103,65 @@ Source: https://github.com/tauri-apps/tauri#readme
 LICENSE-APACHE-2.0: text 49
 LICENSE-MIT: text 153
 
---- @types/debug 4.1.13
-License: MIT
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/debug
-LICENSE: text 185
-
---- @types/estree 1.0.11
-License: MIT
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree
-LICENSE: text 185
-
---- @types/estree-jsx 1.0.5
-License: MIT
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree-jsx
-LICENSE: text 185
-
---- @types/hast 3.0.5
-License: MIT
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/hast
-LICENSE: text 185
-
---- @types/mdast 4.0.4
-License: MIT
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/mdast
-LICENSE: text 185
-
---- @types/ms 2.1.0
-License: MIT
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/ms
-LICENSE: text 185
-
---- @types/react 19.3.4
-License: MIT
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react
-LICENSE: text 185
-
---- @types/unist 2.0.11
-License: MIT
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/unist
-LICENSE: text 185
-
---- @types/unist 3.0.3
-License: MIT
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/unist
-LICENSE: text 185
-
---- @ungap/structured-clone 1.4.1
-License: ISC
-Source: https://github.com/ungap/structured-clone#readme
-LICENSE: text 196
-
---- bail 2.0.2
-License: MIT
-Source: https://github.com/wooorm/bail#readme
-license: text 197
-
---- ccount 2.0.1
-License: MIT
-Source: https://github.com/wooorm/ccount#readme
-license: text 197
-
---- character-entities 2.0.2
-License: MIT
-Source: https://github.com/wooorm/character-entities#readme
-license: text 197
-
---- character-entities-html4 2.1.0
-License: MIT
-Source: https://github.com/wooorm/character-entities-html4#readme
-license: text 197
-
---- character-entities-legacy 3.0.0
-License: MIT
-Source: https://github.com/wooorm/character-entities-legacy#readme
-license: text 197
-
---- character-reference-invalid 2.0.1
-License: MIT
-Source: https://github.com/wooorm/character-reference-invalid#readme
-license: text 197
-
---- comma-separated-tokens 2.0.3
-License: MIT
-Source: https://github.com/wooorm/comma-separated-tokens#readme
-license: text 198
-
---- csstype 3.2.4
-License: MIT
-Source: https://github.com/frenic/csstype#readme
-LICENSE: text 199
-
---- debug 4.4.3
-License: MIT
-Source: https://github.com/debug-js/debug#readme
-LICENSE: text 200
-
---- decode-named-character-reference 1.3.0
-License: MIT
-Source: https://github.com/wooorm/decode-named-character-reference#readme
-license: text 201
-
---- dequal 2.0.3
-License: MIT
-Source: https://github.com/lukeed/dequal#readme
-license: text 202
-
---- devlop 1.1.0
-License: MIT
-Source: https://github.com/wooorm/devlop#readme
-license: text 203
-
---- escape-string-regexp 5.0.0
-License: MIT
-Source: https://github.com/sindresorhus/escape-string-regexp#readme
-license: text 204
-
---- estree-util-is-identifier-name 3.0.0
-License: MIT
-Source: https://github.com/syntax-tree/estree-util-is-identifier-name#readme
-license: text 205
-
---- extend 3.0.2
-License: MIT
-Source: https://github.com/justmoon/node-extend#readme
-LICENSE: text 206
-
---- hast-util-to-jsx-runtime 2.3.7
-License: MIT
-Source: https://github.com/syntax-tree/hast-util-to-jsx-runtime#readme
-license: text 201
-
---- hast-util-whitespace 3.0.0
-License: MIT
-Source: https://github.com/syntax-tree/hast-util-whitespace#readme
-license: text 198
-
---- html-url-attributes 3.0.1
-License: MIT
-Source: https://github.com/rehypejs/rehype-minify/tree/main#readme
-license: text 207
-
---- inline-style-parser 0.2.10
-License: MIT
-Source: https://github.com/remarkablemark/inline-style-parser#readme
-LICENSE: text 208
-
---- is-alphabetical 2.0.1
-License: MIT
-Source: https://github.com/wooorm/is-alphabetical#readme
-license: text 198
-
---- is-alphanumerical 2.0.1
-License: MIT
-Source: https://github.com/wooorm/is-alphanumerical#readme
-license: text 198
-
---- is-decimal 2.0.1
-License: MIT
-Source: https://github.com/wooorm/is-decimal#readme
-license: text 198
-
---- is-hexadecimal 2.0.1
-License: MIT
-Source: https://github.com/wooorm/is-hexadecimal#readme
-license: text 198
-
---- is-plain-obj 4.1.0
-License: MIT
-Source: https://github.com/sindresorhus/is-plain-obj#readme
-license: text 204
-
---- longest-streak 3.1.0
-License: MIT
-Source: https://github.com/wooorm/longest-streak#readme
-license: text 209
-
---- lucide-react 1.96.0
-License: ISC
-Source: https://lucide.dev
-LICENSE: text 210
-
---- markdown-table 3.1.0
-License: MIT
-Source: https://github.com/wooorm/markdown-table#readme
-license: text 201
-
---- mdast-util-find-and-replace 3.0.5
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-find-and-replace#readme
-license: text 201
-
---- mdast-util-from-markdown 2.1.0
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-from-markdown#readme
-license: text 201
-
---- mdast-util-gfm 3.1.0
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-gfm#readme
-license: text 201
-
---- mdast-util-gfm-autolink-literal 2.1.2
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-gfm-autolink-literal#readme
-license: text 201
-
---- mdast-util-gfm-footnote 2.1.0
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-gfm-footnote#readme
-license: text 201
-
---- mdast-util-gfm-strikethrough 2.0.1
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-gfm-strikethrough#readme
-license: text 201
-
---- mdast-util-gfm-table 2.0.1
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-gfm-table#readme
-license: text 201
-
---- mdast-util-gfm-task-list-item 2.0.1
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-gfm-task-list-item#readme
-license: text 201
-
---- mdast-util-mdx-expression 2.0.1
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-mdx-expression#readme
-license: text 205
-
---- mdast-util-mdx-jsx 3.2.2
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-mdx-jsx#readme
-license: text 201
-
---- mdast-util-mdxjs-esm 2.0.1
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-mdxjs-esm#readme
-license: text 205
-
---- mdast-util-phrasing 4.1.0
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-phrasing#readme
-license: text 211
-
---- mdast-util-to-hast 13.2.2
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-to-hast#readme
-license: text 201
-
---- mdast-util-to-markdown 2.2.6
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-to-markdown#readme
-license: text 201
-
---- mdast-util-to-string 4.0.0
-License: MIT
-Source: https://github.com/syntax-tree/mdast-util-to-string#readme
-license: text 197
-
---- micromark 4.0.3
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-core-commonmark 2.0.4
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-extension-gfm 3.0.0
-License: MIT
-Source: https://github.com/micromark/micromark-extension-gfm#readme
-license: text 205
-
---- micromark-extension-gfm-autolink-literal 2.1.0
-License: MIT
-Source: https://github.com/micromark/micromark-extension-gfm-autolink-literal#readme
-license: text 205
-
---- micromark-extension-gfm-footnote 2.1.0
-License: MIT
-Source: https://github.com/micromark/micromark-extension-gfm-footnote#readme
-license: text 212
-
---- micromark-extension-gfm-strikethrough 2.1.0
-License: MIT
-Source: https://github.com/micromark/micromark-extension-gfm-strikethrough#readme
-license: text 205
-
---- micromark-extension-gfm-table 2.1.2
-License: MIT
-Source: https://github.com/micromark/micromark-extension-gfm-table#readme
-license: text 201
-
---- micromark-extension-gfm-tagfilter 2.0.0
-License: MIT
-Source: https://github.com/micromark/micromark-extension-gfm-tagfilter#readme
-license: text 205
-
---- micromark-extension-gfm-task-list-item 2.1.0
-License: MIT
-Source: https://github.com/micromark/micromark-extension-gfm-task-list-item#readme
-license: text 205
-
---- micromark-factory-destination 2.0.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-factory-label 2.0.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-factory-space 2.1.0
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-factory-title 2.0.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-factory-whitespace 2.0.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-character 2.1.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-chunked 2.0.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-classify-character 2.0.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-combine-extensions 2.0.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-decode-numeric-character-reference 2.0.2
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-decode-string 2.0.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-edit-map 1.0.0
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-encode 2.0.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-html-tag-name 2.0.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-normalize-identifier 2.0.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-resolve-all 2.0.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-sanitize-uri 2.0.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-subtokenize 2.1.0
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-symbol 2.0.1
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- micromark-util-types 2.0.3
-License: MIT
-Source: https://github.com/micromark/micromark/tree/main#readme
-license: text 201
-
---- ms 2.1.3
-License: MIT
-Source: https://github.com/vercel/ms#readme
-license.md: text 213
-
---- parse-entities 4.0.2
-License: MIT
-Source: https://github.com/wooorm/parse-entities#readme
-license: text 214
-
---- property-information 7.2.0
-License: MIT
-Source: https://github.com/wooorm/property-information#readme
-license: text 214
-
---- react 19.3.1
-License: MIT
-Source: https://react.dev/
-LICENSE: text 215
-
---- react-dom 19.3.1
-License: MIT
-Source: https://react.dev/
-LICENSE: text 215
-
---- react-markdown 10.1.0
-License: MIT
-Source: https://github.com/remarkjs/react-markdown#readme
-license: text 216
-
---- remark-gfm 4.0.1
-License: MIT
-Source: https://github.com/remarkjs/remark-gfm#readme
-license: text 201
-
---- remark-parse 11.0.0
-License: MIT
-Source: https://remark.js.org
-license: text 217
-
---- remark-rehype 11.1.2
-License: MIT
-Source: https://github.com/remarkjs/remark-rehype#readme
-license: text 201
-
---- remark-stringify 11.0.0
-License: MIT
-Source: https://remark.js.org
-license: text 217
-
---- scheduler 0.28.0
-License: MIT
-Source: https://react.dev/
-LICENSE: text 215
-
---- space-separated-tokens 2.0.2
-License: MIT
-Source: https://github.com/wooorm/space-separated-tokens#readme
-license: text 198
-
---- stringify-entities 4.0.5
-License: MIT
-Source: https://github.com/wooorm/stringify-entities#readme
-license: text 214
-
---- style-to-object 2.0.3
-License: MIT
-Source: https://github.com/remarkablemark/style-to-object#readme
-LICENSE: text 218
-
 --- trim-lines 3.0.1
 License: MIT
 Source: https://github.com/wooorm/trim-lines#readme
-license: text 209
+license: text 206
 
 --- trough 2.2.0
 License: MIT
 Source: https://github.com/wooorm/trough#readme
-license: text 219
+license: text 218
+
+--- @types/debug 4.1.13
+License: MIT
+Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/debug
+LICENSE: text 183
+
+--- @types/estree 1.0.11
+License: MIT
+Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree
+LICENSE: text 183
+
+--- @types/estree-jsx 1.0.5
+License: MIT
+Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree-jsx
+LICENSE: text 183
+
+--- @types/hast 3.0.5
+License: MIT
+Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/hast
+LICENSE: text 183
+
+--- @types/mdast 4.0.4
+License: MIT
+Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/mdast
+LICENSE: text 183
+
+--- @types/ms 2.1.0
+License: MIT
+Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/ms
+LICENSE: text 183
+
+--- @types/react 19.3.4
+License: MIT
+Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react
+LICENSE: text 183
+
+--- @types/unist 2.0.11
+License: MIT
+Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/unist
+LICENSE: text 183
+
+--- @types/unist 3.0.3
+License: MIT
+Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/unist
+LICENSE: text 183
+
+--- @ungap/structured-clone 1.4.1
+License: ISC
+Source: https://github.com/ungap/structured-clone#readme
+LICENSE: text 219
 
 --- unified 11.0.5
 License: MIT
@@ -2176,22 +2176,22 @@ license: text 221
 --- unist-util-position 5.0.0
 License: MIT
 Source: https://github.com/syntax-tree/unist-util-position#readme
-license: text 197
+license: text 193
 
 --- unist-util-stringify-position 4.0.0
 License: MIT
 Source: https://github.com/syntax-tree/unist-util-stringify-position#readme
-license: text 198
+license: text 194
 
 --- unist-util-visit 5.2.0
 License: MIT
 Source: https://github.com/syntax-tree/unist-util-visit#readme
-license: text 201
+license: text 197
 
 --- unist-util-visit-parents 6.1.0
 License: MIT
 Source: https://github.com/syntax-tree/unist-util-visit-parents#readme
-license: text 201
+license: text 197
 
 --- vfile 6.0.3
 License: MIT
@@ -2201,12 +2201,12 @@ license: text 220
 --- vfile-message 4.0.4
 License: MIT
 Source: https://github.com/vfile/vfile-message#readme
-license: text 201
+license: text 197
 
 --- zwitch 2.0.4
 License: MIT
 Source: https://github.com/wooorm/zwitch#readme
-license: text 198
+license: text 194
 
 ==============================================================================
 Texts
@@ -3483,6 +3483,34 @@ THE SOFTWARE.
 
 --- Text 13
 
+Copyright (c) 2014 The Rust Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+--- Text 14
+
 Apache License
                         Version 2.0, January 2004
                      http://www.apache.org/licenses/
@@ -3685,37 +3713,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
---- Text 14
-
-Copyright (c) 2023 The Rust Project Developers
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
 --- Text 15
 
-Copyright (c) 2014 The Rust Project Developers
+Copyright (c) 2023 The Rust Project Developers
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -4195,34 +4195,6 @@ DEALINGS IN THE SOFTWARE.
 
 --- Text 26
 
-Copyright (c) 2020-2026 The RustCrypto Project Developers
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
---- Text 27
-
 Creative Commons Legal Code
 
 CC0 1.0 Universal
@@ -4345,7 +4317,7 @@ express Statement of Purpose.
     party to this document and has no duty or obligation with respect to
     this CC0 or use of the Work.
 
---- Text 28
+--- Text 27
 
 Permission is hereby granted, free of charge, to any person obtaining a
 copy of this software and associated documentation files (the
@@ -4361,6 +4333,34 @@ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
 CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--- Text 28
+
+Copyright (c) 2020-2026 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
 
 --- Text 29
 
@@ -8008,6 +8008,28 @@ DEALINGS IN THE SOFTWARE.
 
 --- Text 66
 
+Copyright (c) 2015-2025 Sean McArthur
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+--- Text 67
+
 Copyright (c) 2019-2026 Sean McArthur & Hyper Contributors
 
 Permission is hereby granted, free of charge, to any
@@ -8033,28 +8055,6 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
-
---- Text 67
-
-Copyright (c) 2015-2025 Sean McArthur
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
 
 --- Text 68
 
@@ -13544,6 +13544,28 @@ limitations under the Licenses.
 Test code is dedicated to the Public Domain when so designated (see
 the individual files for PD/CC0-dedicated sections).
 
+--
+
+The implementation for Utf8CharIndices was adapted from the
+CharIndices implementation of the Rust standard library at revision
+ab32548539ec38a939c1b58599249f3b54130026
+(https://github.com/rust-lang/rust/blob/ab32548539ec38a939c1b58599249f3b54130026/library/core/src/str/iter.rs).
+
+Excerpt from https://github.com/rust-lang/rust/blob/ab32548539ec38a939c1b58599249f3b54130026/COPYRIGHT ,
+which refers to
+https://github.com/rust-lang/rust/blob/ab32548539ec38a939c1b58599249f3b54130026/LICENSE-APACHE
+and
+https://github.com/rust-lang/rust/blob/ab32548539ec38a939c1b58599249f3b54130026/LICENSE-MIT
+:
+
+For full authorship information, see the version control history or
+https://thanks.rust-lang.org
+
+Except as otherwise noted (below and/or in individual files), Rust is
+licensed under the Apache License, Version 2.0 <LICENSE-APACHE> or
+<http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
+<LICENSE-MIT> or <http://opensource.org/licenses/MIT>, at your option.
+
 --- Text 176
 
 Copyright Mozilla Foundation
@@ -13594,28 +13616,6 @@ limitations under the Licenses.
 
 Test code is dedicated to the Public Domain when so designated (see
 the individual files for PD/CC0-dedicated sections).
-
---
-
-The implementation for Utf8CharIndices was adapted from the
-CharIndices implementation of the Rust standard library at revision
-ab32548539ec38a939c1b58599249f3b54130026
-(https://github.com/rust-lang/rust/blob/ab32548539ec38a939c1b58599249f3b54130026/library/core/src/str/iter.rs).
-
-Excerpt from https://github.com/rust-lang/rust/blob/ab32548539ec38a939c1b58599249f3b54130026/COPYRIGHT ,
-which refers to
-https://github.com/rust-lang/rust/blob/ab32548539ec38a939c1b58599249f3b54130026/LICENSE-APACHE
-and
-https://github.com/rust-lang/rust/blob/ab32548539ec38a939c1b58599249f3b54130026/LICENSE-MIT
-:
-
-For full authorship information, see the version control history or
-https://thanks.rust-lang.org
-
-Except as otherwise noted (below and/or in individual files), Rust is
-licensed under the Apache License, Version 2.0 <LICENSE-APACHE> or
-<http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
-<LICENSE-MIT> or <http://opensource.org/licenses/MIT>, at your option.
 
 --- Text 178
 
@@ -13898,52 +13898,6 @@ SOFTWARE.
 
 --- Text 182
 
-MIT License
-
-Copyright (c) 2020-2022 Tauri Programme within The Commons Conservancy
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
---- Text 183
-
-SPDXVersion: SPDX-2.1
-DataLicense: CC0-1.0
-PackageName: window-vibrancy
-DataFormat: SPDXRef-1
-PackageSupplier: Organization: The Tauri Programme in the Commons Conservancy
-PackageHomePage: https://tauri.app
-PackageLicenseDeclared: Apache-2.0
-PackageLicenseDeclared: MIT
-PackageCopyrightText: 2020-2022, The Tauri Programme in the Commons Conservancy
-PackageSummary: <text>Make your windows vibrant.
-                </text>
-PackageComment: <text>The package includes the following libraries; see
-Relationship information.
-                </text>
-Created: 2020-05-20T09:00:00Z
-PackageDownloadLocation: git://github.com/tauri-apps/window-vibrancy
-PackageDownloadLocation: git+https://github.com/tauri-apps/window-vibrancy.git
-PackageDownloadLocation: git+ssh://github.com/tauri-apps/window-vibrancy.git
-Creator: Person: Daniel Thompson-Yvetot
-
---- Text 184
-
 Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -14146,7 +14100,7 @@ Apache License
    See the License for the specific language governing permissions and
    limitations under the License.
 
---- Text 185
+--- Text 183
 
 MIT License
 
@@ -14169,6 +14123,52 @@ MIT License
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE
+
+--- Text 184
+
+MIT License
+
+Copyright (c) 2020-2022 Tauri Programme within The Commons Conservancy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- Text 185
+
+SPDXVersion: SPDX-2.1
+DataLicense: CC0-1.0
+PackageName: window-vibrancy
+DataFormat: SPDXRef-1
+PackageSupplier: Organization: The Tauri Programme in the Commons Conservancy
+PackageHomePage: https://tauri.app
+PackageLicenseDeclared: Apache-2.0
+PackageLicenseDeclared: MIT
+PackageCopyrightText: 2020-2022, The Tauri Programme in the Commons Conservancy
+PackageSummary: <text>Make your windows vibrant.
+                </text>
+PackageComment: <text>The package includes the following libraries; see
+Relationship information.
+                </text>
+Created: 2020-05-20T09:00:00Z
+PackageDownloadLocation: git://github.com/tauri-apps/window-vibrancy
+PackageDownloadLocation: git+https://github.com/tauri-apps/window-vibrancy.git
+PackageDownloadLocation: git+ssh://github.com/tauri-apps/window-vibrancy.git
+Creator: Person: Daniel Thompson-Yvetot
 
 --- Text 186
 
@@ -14336,6 +14336,236 @@ freely, subject to the following restrictions:
 
 --- Text 193
 
+(The MIT License)
+
+Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--- Text 194
+
+(The MIT License)
+
+Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--- Text 195
+
+Copyright (c) 2017-2018 Fredrik Nicol
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- Text 196
+
+(The MIT License)
+
+Copyright (c) 2014-2017 TJ Holowaychuk <tj@vision-media.ca>
+Copyright (c) 2018-2021 Josh Junon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+and associated documentation files (the 'Software'), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--- Text 197
+
+(The MIT License)
+
+Copyright (c) Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--- Text 198
+
+The MIT License (MIT)
+
+Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+--- Text 199
+
+(The MIT License)
+
+Copyright (c) 2023 Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--- Text 200
+
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--- Text 201
+
+(The MIT License)
+
+Copyright (c) 2020 Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--- Text 202
+
+The MIT License (MIT)
+
+Copyright (c) 2014 Stefan Thomas
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--- Text 203
+
 Copyright 2019 The Anuphan Project Authors (https://github.com/cadsondemak/Anuphan)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -14430,304 +14660,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
---- Text 194
-
-MIT License
-
-Copyright (c) 2026 Thanakorn Ruenayu (https://github.com/thanakorn-official)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
---- Text 195
-
-@noah/ui
-Copyright (c) 2026 Thanakorn Ruenayu (https://github.com/thanakorn-official), MIT License
-
-src/logos.ts holds drawings from Lobe Icons (https://github.com/lobehub/lobe-icons), and the logo of Typhoon from
-opentyphoon.ai. The logos are trademarks of their owners.
-
-Lobe Icons: MIT License
-
-Copyright (c) 2023 LobeHub
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
-rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
-persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
-Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
-WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
-OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
---- Text 196
-
-ISC License
-
-Copyright (c) 2021, Andrea Giammarchi, @WebReflection
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
-AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
-LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE
-OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
-PERFORMANCE OF THIS SOFTWARE.
-
---- Text 197
-
-(The MIT License)
-
-Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
---- Text 198
-
-(The MIT License)
-
-Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
---- Text 199
-
-Copyright (c) 2017-2018 Fredrik Nicol
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
---- Text 200
-
-(The MIT License)
-
-Copyright (c) 2014-2017 TJ Holowaychuk <tj@vision-media.ca>
-Copyright (c) 2018-2021 Josh Junon
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software
-and associated documentation files (the 'Software'), to deal in the Software without restriction,
-including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
-and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
-subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial
-portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
-LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
---- Text 201
-
-(The MIT License)
-
-Copyright (c) Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
---- Text 202
-
-The MIT License (MIT)
-
-Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
---- Text 203
-
-(The MIT License)
-
-Copyright (c) 2023 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
 --- Text 204
-
-MIT License
-
-Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
---- Text 205
-
-(The MIT License)
-
-Copyright (c) 2020 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
---- Text 206
-
-The MIT License (MIT)
-
-Copyright (c) 2014 Stefan Thomas
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-"Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
-LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
-WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
---- Text 207
 
 (The MIT License)
 
@@ -14751,7 +14684,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
---- Text 208
+--- Text 205
 
 (The MIT License)
 
@@ -14763,7 +14696,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
---- Text 209
+--- Text 206
 
 (The MIT License)
 
@@ -14788,7 +14721,7 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
---- Text 210
+--- Text 207
 
 ISC License
 
@@ -14834,7 +14767,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
---- Text 211
+--- Text 208
 
 (The MIT License)
 
@@ -14860,7 +14793,7 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
---- Text 212
+--- Text 209
 
 (The MIT License)
 
@@ -14885,7 +14818,7 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
---- Text 213
+--- Text 210
 
 The MIT License (MIT)
 
@@ -14909,7 +14842,56 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
---- Text 214
+--- Text 211
+
+MIT License
+
+Copyright (c) 2026 Thanakorn Ruenayu (https://github.com/thanakorn-official)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- Text 212
+
+@noah/ui
+Copyright (c) 2026 Thanakorn Ruenayu (https://github.com/thanakorn-official), MIT License
+
+src/logos.ts holds drawings from Lobe Icons (https://github.com/lobehub/lobe-icons), and the logo of Typhoon from
+opentyphoon.ai. The logos are trademarks of their owners.
+
+Lobe Icons: MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--- Text 213
 
 (The MIT License)
 
@@ -14934,7 +14916,7 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
---- Text 215
+--- Text 214
 
 MIT License
 
@@ -14958,7 +14940,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
---- Text 216
+--- Text 215
 
 The MIT License (MIT)
 
@@ -14982,7 +14964,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
---- Text 217
+--- Text 216
 
 (The MIT License)
 
@@ -15006,7 +14988,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
---- Text 218
+--- Text 217
 
 The MIT License (MIT)
 
@@ -15031,7 +15013,7 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
---- Text 219
+--- Text 218
 
 (The MIT License)
 
@@ -15054,6 +15036,24 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+--- Text 219
+
+ISC License
+
+Copyright (c) 2021, Andrea Giammarchi, @WebReflection
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE
+OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
 
 --- Text 220
 

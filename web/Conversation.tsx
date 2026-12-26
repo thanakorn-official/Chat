@@ -1,19 +1,22 @@
 import { Button, IconButton, Logo, Problem } from "@noah/ui";
 import { Pencil, RotateCw } from "lucide-react";
 import { useLayoutEffect, useRef } from "react";
-import type { Chat, Message, Model } from "./api";
+import type { Chat, Language, Message, Model } from "./api";
 import { CopyButton } from "./CopyButton";
 import type { T } from "./i18n";
 import { Markdown } from "./Markdown";
 import { providerOf } from "./models";
+import { Asking, Steps } from "./Doing";
+import type { Live } from "./steps";
 
 /** This near the end, the view follows an answer as it grows. */
 const NEAR = 80;
 
-export function Conversation({ chat, live, problem, models, again, edit, t }: {
+export function Conversation({ chat, live, language, decide, problem, models, again, edit, t }: {
   chat: Chat;
   /** The answer so far, while one is on its way. */
-  live: string | undefined;
+  live: Live | undefined;
+  language: Language; decide: (number: number, reply: "once" | "all" | "no") => void;
   problem: string | null; models: Model[]; again: () => void; edit: (at: number) => void; t: T;
 }) {
   const view = useRef<HTMLDivElement>(null);
@@ -25,7 +28,7 @@ export function Conversation({ chat, live, problem, models, again, edit, t }: {
   const name = (id: string) => models.find((model) => model.id === id)?.name ?? id;
   const busy = live !== undefined;
   // In one list, so that an answer that is done stays where it grew and is not drawn again.
-  const turns: Message[] = busy ? [...messages, { role: "assistant", content: live }] : messages;
+  const turns: Message[] = busy ? [...messages, { role: "assistant", content: live.text, steps: live.steps }] : messages;
   return (
     <div className="conversation" ref={view} onScroll={({ currentTarget: at }) => { follow.current = at.scrollHeight - at.scrollTop - at.clientHeight < NEAR; }}>
       <ol>
@@ -40,9 +43,10 @@ export function Conversation({ chat, live, problem, models, again, edit, t }: {
             </li>
           ) : (
             <li key={at} aria-busy={at === messages.length}>
-              {message.content
-                ? <Markdown text={message.content} t={t} />
-                : <p className="thinking" role="status"><i /><i /><i /><span>{t("thinking")}</span></p>}
+              {message.steps && message.steps.length > 0 && <Steps steps={message.steps} language={language} />}
+              {message.content && <Markdown text={message.content} t={t} />}
+              {at === messages.length && live?.asks && <Asking key={live.asks.number} asks={live.asks} language={language} decide={(reply) => decide(live.asks?.number ?? -1, reply)} t={t} />}
+              {at === messages.length && live?.waiting && <p className="thinking" role="status"><i /><i /><i /><span>{t("thinking")}</span></p>}
               {at < messages.length && <div className="tools">
                 <CopyButton t={t} text={() => message.content} />
                 {!busy && at === messages.length - 1 && <IconButton kind="quiet" icon={RotateCw} name={t("again")} onClick={again} />}

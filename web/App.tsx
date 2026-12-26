@@ -7,6 +7,7 @@ import { Conversation } from "./Conversation";
 import { problems, troubleText, words, type T } from "./i18n";
 import { usable } from "./models";
 import { SettingsPage } from "./SettingsPage";
+import { begun, hear, type Live } from "./steps";
 import { Sidebar } from "./Sidebar";
 
 /** How often NOAH is looked for while it is away. */
@@ -49,7 +50,9 @@ export function App() {
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<number | null>(null);
   /** The answers on their way, by chat. */
-  const [live, setLive] = useState<Record<string, string>>({});
+  const [live, setLive] = useState<Record<string, Live>>({});
+  /** Whether NOAH lets AIs at any files; null while that is not known. */
+  const [filesOpen, setFilesOpen] = useState<boolean | null>(null);
   const [troubles, setTroubles] = useState<Record<string, Trouble>>({});
   const [problem, setProblem] = useState<Problem | null>(null);
   const open = useRef<string | null>(null);
@@ -69,15 +72,22 @@ export function App() {
     const waiting = new Map<string, string>();
     let frame = 0;
     const show = () => {
+      cancelAnimationFrame(frame);
       frame = 0;
       const come = [...waiting];
       waiting.clear();
-      setLive((live) => come.reduce((all, [id, text]) => ({ ...all, [id]: (all[id] ?? "") + text }), live));
+      setLive((live) => come.reduce((all, [id, text]) => ({ ...all, [id]: hear(all[id] ?? begun, { step: "words", text }) }), live));
     };
     stops.push(onSaid((said) => {
       if (said.step === "words") {
         waiting.set(said.chat, (waiting.get(said.chat) ?? "") + said.text);
         frame ||= requestAnimationFrame(show);
+        return;
+      }
+      if (said.step === "did" || said.step === "asks") {
+        // The words before it come first.
+        show();
+        setLive((all) => ({ ...all, [said.chat]: hear(all[said.chat] ?? begun, said) }));
         return;
       }
       waiting.delete(said.chat);
@@ -91,6 +101,15 @@ export function App() {
     }));
     return () => { cancelAnimationFrame(frame); for (const stop of stops) void stop.then((off) => off()); };
   }, [list]);
+
+  const usingFiles = about?.settings.files ?? false;
+  useEffect(() => {
+    if (!usingFiles) return;
+    const ask = () => void api.filesOpen().then(setFilesOpen, () => setFilesOpen(null));
+    ask();
+    window.addEventListener("focus", ask);
+    return () => window.removeEventListener("focus", ask);
+  }, [usingFiles]);
 
   const ready = Array.isArray(models) && models.length > 0;
   useEffect(() => {
@@ -118,6 +137,7 @@ export function App() {
   const { settings, version } = about;
   const known = Array.isArray(models) ? models : [];
   const model = usable(known, settings.model);
+  const files = settings.files && known.find((one) => one.id === model)?.tools === true;
   const fail = (error: Problem) => setProblem(error);
   const save = (part: Partial<Settings>) => {
     const next = { ...settings, ...part };
@@ -131,15 +151,15 @@ export function App() {
     setProblem(null);
     setEditing(null);
     setTroubles((all) => without(all, next.id));
-    setLive((all) => ({ ...all, [next.id]: all[next.id] ?? "" }));
+    setLive((all) => ({ ...all, [next.id]: all[next.id] ?? begun }));
     setChat(next);
     void list();
   };
   const send = () => {
     if (!model) return;
-    void api.say(chat?.id ?? null, draft.trim(), editing, model).then((next) => { setDraft(""); started(next); }, fail);
+    void api.say(chat?.id ?? null, draft.trim(), editing, model, files).then((next) => { setDraft(""); started(next); }, fail);
   };
-  const again = () => { if (chat && model) void api.again(chat.id, model).then(started, fail); };
+  const again = () => { if (chat && model) void api.again(chat.id, model, files).then(started, fail); };
   const remove = () => { if (chat) void api.remove(chat.id).then(() => { create(); return list(); }, fail); };
   const trouble = chat && troubles[chat.id];
 
@@ -156,7 +176,7 @@ export function App() {
             <>
               {chat && <Head key={`head ${chat.id}`} chat={chat} rename={(title) => void api.rename(chat.id, title).then((next) => { setChat(next); return list(); }, fail)} remove={remove} t={t} />}
               {chat
-                ? <Conversation chat={chat} live={live[chat.id]} problem={trouble ? troubleText(trouble, settings.language) : null} models={known} again={again} edit={(at) => { setEditing(at); setDraft(chat.messages[at]?.content ?? ""); }} t={t} />
+                ? <Conversation chat={chat} language={settings.language} decide={(number, reply) => void api.decide(chat.id, number, reply)} live={live[chat.id]} problem={trouble ? troubleText(trouble, settings.language) : null} models={known} again={again} edit={(at) => { setEditing(at); setDraft(chat.messages[at]?.content ?? ""); }} t={t} />
                 : (
                   <div className="start">
                     <Moai of="chat" size={148} state={ready || models === null ? "whole" : "ghost"} />
@@ -168,6 +188,7 @@ export function App() {
               {problem && <Wrong close={{ name: t("dismiss"), run: () => setProblem(null) }}>{problems[settings.language][problem]}</Wrong>}
               <Composer
                 key={`write ${key}`} draft={draft} setDraft={setDraft} models={known} model={model} pick={(id) => save({ model: id })}
+                files={settings.files} useFiles={(files) => save({ files })} filesOpen={filesOpen} openNoah={() => void api.openNoah().catch(fail)}
                 busy={chat !== null && live[chat.id] !== undefined} editing={editing !== null} cancelEdit={() => { setEditing(null); setDraft(""); }}
                 send={send} stop={() => { if (chat) void api.stop(chat.id); }} t={t}
               />

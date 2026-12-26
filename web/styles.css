@@ -115,3 +115,21 @@ main > .ui-problem + .composer { margin-top: 10px; }
 .version { font-size: 13.5px; color: var(--ink-2); }
 
 @media (prefers-reduced-motion: reduce) { .thinking i, nav li i { animation: none; } }
+
+/* What an AI does with files */
+.composer .files.ui-button[data-kind] { flex: none; margin: 0 auto 0 0; }
+.composer .files[aria-pressed="true"] { background: var(--sky); color: var(--ink); font-weight: 600; }
+.files-note { padding: 0 8px 4px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+.files-note .ui-button { flex: none; min-height: 34px; }
+.model { max-width: 50%; }
+.steps { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 3px; font-size: 14px; color: var(--ink-2); }
+.steps li { display: flex; align-items: flex-start; gap: 7px; line-height: 1.45; overflow-wrap: anywhere; }
+.steps svg { flex: none; margin-top: 3px; }
+.steps li[data-refused] { color: var(--danger); }
+.steps + .prose { margin-top: 0; }
+.prose + .asking, .prose + .thinking { margin-top: 12px; }
+.asking h2 { overflow-wrap: anywhere; }
+.asking .ui-actions { flex-wrap: wrap; }
+.asking pre { flex: 1 0 100%; margin: 0; padding: 10px 13px; max-height: 32vh; overflow: auto; background: var(--field); border-radius: 10px; font: 13.5px/1.5 "Cascadia Code", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; scrollbar-width: thin; }
+.asking pre[data-old] { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--stone-dark); }
+.asking .far { flex: 1 0 100%; font-size: 14px; }
