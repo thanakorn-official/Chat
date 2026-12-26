@@ -2,7 +2,7 @@ import type { Language, Problem, Trouble } from "./api";
 
 const th = {
   new: "แชตใหม่", search: "ค้นในแชต", none: "ไม่เจอแชตที่มีคำนี้", empty: "แชตที่คุยไว้จะอยู่ตรงนี้", settings: "ตั้งค่า",
-  ask: "อยากถามอะไร", askHint: "ถาม AI ตัวไหนก็ได้ที่เชื่อมไว้ใน NOAH เปลี่ยนโมเดลระหว่างคุยได้", write: "พิมพ์ข้อความ", writeHint: "Enter ส่ง Shift+Enter ขึ้นบรรทัดใหม่",
+  ask: "อยากถามอะไร", askHint: "ถาม AI ตัวไหนก็ได้ที่เชื่อมไว้ใน NOAH เปลี่ยนโมเดลระหว่างคุยได้", "start.short": "ช่วยสรุปข้อความนี้ให้สั้นลง:", "start.mail": "ช่วยเขียนอีเมลสุภาพเรื่อง", "start.plain": "ช่วยอธิบายแบบเข้าใจง่ายว่า", write: "พิมพ์ข้อความ", writeHint: "Enter ส่ง Shift+Enter ขึ้นบรรทัดใหม่",
   send: "ส่ง", stop: "หยุดตอบ", model: "โมเดล", own: "ตามที่ตั้งไว้ใน {name}", thinking: "กำลังคิด",
   copy: "คัดลอก", copied: "คัดลอกแล้ว", again: "ตอบใหม่", edit: "แก้ข้อความ", editing: "กำลังแก้ข้อความเดิม ข้อความหลังจากนั้นจะหายไปเมื่อส่ง", cancel: "ยกเลิก", dismiss: "ปิดคำเตือนนี้", cut: "คำตอบไม่จบ", unanswered: "ยังไม่มีคำตอบ",
   files: "ใช้ไฟล์", filesOn: "{name} อ่านไฟล์ที่ NOAH เปิดให้ได้ เนื้อหาจะถูกส่งไปหาผู้ให้บริการนั้น ก่อนแก้อะไรจะถามคุณ",
@@ -21,7 +21,7 @@ const th = {
 export type Key = keyof typeof th;
 const en: Record<Key, string> = {
   new: "New chat", search: "Search chats", none: "No chat has these words.", empty: "Your chats will be here.", settings: "Settings",
-  ask: "What would you like to ask?", askHint: "Ask any AI connected in NOAH. You can switch models as you go.", write: "Write a message", writeHint: "Enter sends, Shift+Enter starts a new line",
+  ask: "What would you like to ask?", askHint: "Ask any AI connected in NOAH. You can switch models as you go.", "start.short": "Make this text shorter:", "start.mail": "Write a polite e-mail about", "start.plain": "Explain in plain words", write: "Write a message", writeHint: "Enter sends, Shift+Enter starts a new line",
   send: "Send", stop: "Stop", model: "Model", own: "As set in {name}", thinking: "Thinking",
   copy: "Copy", copied: "Copied", again: "Answer again", edit: "Edit message", editing: "You are changing an earlier message. What came after it goes away when you send.", cancel: "Cancel", dismiss: "Close this warning", cut: "Unfinished", unanswered: "No answer yet",
   files: "Use files", filesOn: "{name} can read the files NOAH opens to it, and what it reads goes to that provider. You are asked before anything changes.",

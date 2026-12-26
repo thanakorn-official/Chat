@@ -1,4 +1,5 @@
-import { About, Button, Choice, Hint, Switch } from "@noah/ui";
+import { About, Button, Choice, Hint, IconButton, Switch } from "@noah/ui";
+import { X } from "lucide-react";
 import { useId, useState } from "react";
 import { api, type SelfUpdate, type Settings } from "./api";
 import type { T } from "./i18n";
@@ -20,7 +21,7 @@ export function SettingsPage({ settings, version, self, save, close, t }: {
   const [instructions, setInstructions] = useState(settings.instructions);
   return (
     <section className="settings">
-      <h1>{t("settings")}</h1>
+      <div className="row"><h1>{t("settings")}</h1><IconButton kind="quiet" icon={X} name={t("back")} onClick={close} /></div>
       <div className="ui-field">
         <label htmlFor={id}>{t("instructions")}</label>
         <textarea id={id} rows={5} value={instructions} aria-describedby={`${id}-hint`} onChange={(event) => setInstructions(event.target.value)} onBlur={() => { if (instructions !== settings.instructions) save({ instructions }); }} />
@@ -35,8 +36,7 @@ export function SettingsPage({ settings, version, self, save, close, t }: {
           : <Button disabled={self.step === "checking" || self.step === "downloading"} onClick={() => void api.checkUpdate()}>{t("check")}</Button>}
       </div>
       <Hint>{t("privacy")}</Hint>
-      <Button onClick={close}>{t("back")}</Button>
-      <About of="chat" name="NOAH Chat" version={version} language={settings.language} licence={licence} parts={parts} />
+      <About of="chat" name="Chat" language={settings.language} licence={licence} parts={parts} />
     </section>
   );
 }

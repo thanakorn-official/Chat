@@ -2,6 +2,17 @@
 body { height: 100vh; overflow: hidden; }
 #root { height: 100%; }
 .app { height: 100%; display: grid; grid-template-columns: clamp(200px, 26vw, 270px) minmax(0, 1fr); }
+/* Enlarged a lot: the chats come first, in a strip that scrolls. */
+@media (max-width: 600px) {
+  #root > .app { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .app > nav { grid-template: auto auto / auto minmax(0, 1fr) auto; gap: 6px 8px; padding: 8px 12px; }
+  .app > nav > header { font-size: 0; gap: 0; }
+  .app > nav > input { display: none; }
+  .app > nav > ul { order: 1; grid-column: 1 / -1; display: flex; overflow: auto hidden; scrollbar-width: none; }
+  .app > nav > ul > li { flex: none; max-width: 60vw; }
+  .app > main { margin-top: 0; border-top-right-radius: var(--round-panel); }
+  .start > .ui-moai { display: none; }
+}
 h1 { font-size: 21px; font-weight: 700; line-height: 1.35; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 textarea { font: inherit; color: inherit; resize: none; user-select: text; }
@@ -34,6 +45,7 @@ header .ui-ask { flex-basis: 100%; }
 .start .ui-moai { margin-bottom: 6px; }
 .start .ui-button { margin-top: 8px; }
 .start .ui-hint { max-width: 44ch; }
+.starts { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; }
 
 .conversation { flex: 1; min-height: 0; overflow-y: auto; padding-block: 8px 20px; scrollbar-width: thin; }
 .conversation ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
@@ -109,7 +121,8 @@ main > .ui-problem + .composer { margin-top: 10px; }
 .editing { padding: 2px 0 0 8px; display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; color: var(--ink-2); }
 
 .settings { flex: 1; min-height: 0; overflow-y: auto; padding-block: 18px; display: grid; align-content: start; justify-items: start; gap: 18px; }
-.settings > :not(.ui-button) { width: 100%; }
+.settings > * { width: 100%; }
+.settings .row .ui-button { margin-left: 0; }
 .settings textarea { padding: 8px 11px; background: var(--field); border: 1px solid var(--stone-dark); border-radius: var(--round); }
 .settings .ui-choice label { flex: 0 1 140px; }
 .version { font-size: 13.5px; color: var(--ink-2); }

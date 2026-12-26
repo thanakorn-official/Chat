@@ -123,7 +123,9 @@ export function App() {
 
   const create = useCallback(() => { setChat(null); setEditing(null); setInSettings(false); setProblem(null); }, []);
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => { if (event.ctrlKey && event.key.toLowerCase() === "n") { event.preventDefault(); create(); } };
+    const onKey = (event: KeyboardEvent) => {
+      // What was typed there is kept once its field is left.
+      if (event.key === "Escape") { if (document.activeElement instanceof HTMLTextAreaElement) document.activeElement.blur(); setInSettings(false); } if (event.ctrlKey && event.key.toLowerCase() === "n") { event.preventDefault(); create(); } };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [create]);
@@ -147,6 +149,8 @@ export function App() {
   const key = chat?.id ?? NEW;
   const draft = drafts[key] ?? "";
   const setDraft = (text: string) => setDrafts((all) => ({ ...all, [key]: text }));
+  /** A question half written, for the user to finish. */
+  const begin = (text: string) => { setDraft(text); document.querySelector<HTMLTextAreaElement>(".composer textarea")?.focus(); };
   const started = (next: Chat) => {
     setProblem(null);
     setEditing(null);
@@ -183,6 +187,7 @@ export function App() {
                     <h1>{t(ready || models === null ? "ask" : models === "away" ? "away" : "noModel")}</h1>
                     <Hint>{t(ready || models === null ? "askHint" : models === "away" ? "awayHint" : "noModelHint")}</Hint>
                     {models !== null && !ready && <Button kind="primary" onClick={() => void api.openNoah().catch(fail)}>{t("openNoah")}</Button>}
+                    {ready && draft === "" && <ul className="starts">{(["start.short", "start.mail", "start.plain"] as const).map((key) => <li key={key}><Button onClick={() => begin(`${t(key)} `)}>{t(key)}</Button></li>)}</ul>}
                   </div>
                 )}
               {problem && <Wrong close={{ name: t("dismiss"), run: () => setProblem(null) }}>{problems[settings.language][problem]}</Wrong>}
