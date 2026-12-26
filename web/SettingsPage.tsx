@@ -1,7 +1,10 @@
-import { Button, Choice, Credit, Hint, Switch } from "@noah/ui";
+import { About, Button, Choice, Hint, Switch } from "@noah/ui";
 import { useId, useState } from "react";
 import { api, type SelfUpdate, type Settings } from "./api";
 import type { T } from "./i18n";
+import licence from "../LICENSE?raw";
+
+const parts = () => import("../THIRD_PARTY_NOTICES.txt?raw").then((file) => file.default);
 
 function selfText(self: SelfUpdate, t: T): string {
   if (self.step === "failed") return t(`self.${self.reason}`);
@@ -33,7 +36,7 @@ export function SettingsPage({ settings, version, self, save, close, t }: {
       </div>
       <Hint>{t("privacy")}</Hint>
       <Button onClick={close}>{t("back")}</Button>
-      <Credit />
+      <About of="chat" name="NOAH Chat" version={version} language={settings.language} licence={licence} parts={parts} />
     </section>
   );
 }
