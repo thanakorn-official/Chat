@@ -1,42 +1,29 @@
-import { About, Button, Choice, Hint, IconButton, Switch } from "@noah/ui";
-import { X } from "lucide-react";
-import { useId, useState } from "react";
-import { api, type SelfUpdate, type Settings } from "./api";
+import { Section, Settings, TextArea, type SelfUpdate } from "@noah/ui";
+import { useEffect, useRef, useState } from "react";
+import { api, type Settings as Set } from "./api";
 import type { T } from "./i18n";
 import licence from "../LICENSE?raw";
 
 const parts = () => import("../THIRD_PARTY_NOTICES.txt?raw").then((file) => file.default);
 
-function selfText(self: SelfUpdate, t: T): string {
-  if (self.step === "failed") return t(`self.${self.reason}`);
-  if (self.step === "downloading") return t("self.downloading", { percent: self.percent });
-  if (self.step === "available" || self.step === "ready") return "";
-  return t(`self.${self.step}`);
+/** What the AI is told before every chat. It is kept when the field is left, also by closing the page. */
+function Instructions({ kept, keep, t }: { kept: string; keep: (text: string) => void; t: T }) {
+  const [text, setText] = useState(kept);
+  const last = useRef({ text, kept, keep });
+  last.current = { text, kept, keep };
+  const done = () => { const { text, kept, keep } = last.current; if (text !== kept) keep(text); };
+  useEffect(() => done, []);
+  return <TextArea label={t("instructions")} hint={t("instructionsHint")} rows={5} value={text} onChange={(event) => setText(event.target.value)} onBlur={done} />;
 }
 
 export function SettingsPage({ settings, version, self, save, close, t }: {
-  settings: Settings; version: string; self: SelfUpdate; save: (part: Partial<Settings>) => void; close: () => void; t: T;
+  settings: Set; version: string; self: SelfUpdate; save: (part: Partial<Set>) => void; close: () => void; t: T;
 }) {
-  const id = useId();
-  const [instructions, setInstructions] = useState(settings.instructions);
   return (
-    <section className="settings">
-      <div className="row"><h1>{t("settings")}</h1><IconButton kind="quiet" icon={X} name={t("back")} onClick={close} /></div>
-      <div className="ui-field">
-        <label htmlFor={id}>{t("instructions")}</label>
-        <textarea id={id} rows={5} value={instructions} aria-describedby={`${id}-hint`} onChange={(event) => setInstructions(event.target.value)} onBlur={() => { if (instructions !== settings.instructions) save({ instructions }); }} />
-        <Hint id={`${id}-hint`}>{t("instructionsHint")}</Hint>
-      </div>
-      <Choice label={t("language")} value={settings.language} options={[["th", "ไทย"], ["en", "English"]]} onPick={(language) => save({ language })} />
-      <Switch label={t("autoUpdate")} on={settings.autoUpdate} onChange={(autoUpdate) => save({ autoUpdate })} />
-      <div className="row">
-        <span className="version" role="status">{t("version", { version })} {selfText(self, t)}</span>
-        {self.step === "available" || self.step === "ready"
-          ? <Button kind="primary" onClick={() => void api.installUpdate()}>{t("update", { version: self.version })}</Button>
-          : <Button disabled={self.step === "checking" || self.step === "downloading"} onClick={() => void api.checkUpdate()}>{t("check")}</Button>}
-      </div>
-      <Hint>{t("privacy")}</Hint>
-      <About of="chat" name="Chat" language={settings.language} licence={licence} parts={parts} />
-    </section>
+    <Settings of="chat" name="Chat" version={version} language={settings.language} onLanguage={(language) => save({ language })}
+      update={self} auto={settings.autoUpdate} onAuto={(autoUpdate) => save({ autoUpdate })} onCheck={() => void api.checkUpdate()} onInstall={() => void api.installUpdate()}
+      licence={licence} parts={parts} note={t("privacy")} onClose={close}>
+      <Section title={t("answers")}><Instructions kept={settings.instructions} keep={(instructions) => save({ instructions })} t={t} /></Section>
+    </Settings>
   );
 }

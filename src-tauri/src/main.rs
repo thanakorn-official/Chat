@@ -15,7 +15,7 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
-use tauri::{AppHandle, Emitter, Manager, WebviewWindowBuilder, WindowEvent};
+use tauri::{AppHandle, Emitter, Manager, WindowEvent};
 use tokio::sync::{Notify, oneshot};
 use tools::{Call, Did, Reply};
 
@@ -329,13 +329,19 @@ fn auto_update(app: &AppHandle) -> bool {
     lock(&app.state::<Desk>().settings).auto_update
 }
 
+fn show_window(app: &AppHandle) {
+    window::show(app, None, |window| {
+        (window.title("Chat"))
+            .inner_size(1040.0, 740.0)
+            .min_inner_size(380.0, 480.0)
+            .disable_drag_drop_handler()
+    });
+}
+
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {
-            if let Some(window) = app.get_webview_window("main") {
-                let _ = window.unminimize();
-                let _ = window.set_focus();
-            }
+            show_window(app);
         }))
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(SelfUpdate::default())
@@ -371,13 +377,12 @@ fn main() {
                 asked: Mutex::default(),
                 count: AtomicU64::default(),
             });
-            for config in &app.config().app.windows {
-                window::open(|| WebviewWindowBuilder::from_config(app, config)?.build())?;
-            }
+            show_window(app);
             selfupdate::watch(app, auto_update);
             Ok(())
         })
         .on_window_event(|window, event| {
+            window::on_window_event(window, event, || None);
             let app = window.app_handle();
             if matches!(event, WindowEvent::Destroyed) && auto_update(app) {
                 (app.state::<SelfUpdate>()).install_quietly(app, After::Quit);

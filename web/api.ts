@@ -1,3 +1,4 @@
+import type { SelfUpdate } from "@noah/ui";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 
@@ -13,11 +14,6 @@ export interface Chat extends Summary { messages: Message[] }
 export type Problem = "disk" | "busy" | "open";
 export type Trouble = { kind: "away" | "noProvider" | "cut" | "noTools" | "rounds" } | { kind: "provider"; text: string };
 export type Said = { chat: string } & ({ step: "words"; text: string } | { step: "did"; did: Did } | { step: "asks"; number: number; tool: string; args: unknown; eachTime: boolean } | { step: "done" } | { step: "failed"; trouble: Trouble });
-export type SelfUpdate =
-  | { step: "idle" | "checking" | "upToDate" }
-  | { step: "available" | "ready"; version: string; notes: string }
-  | { step: "downloading"; version: string; percent: number }
-  | { step: "failed"; reason: "offline" | "signature" | "install" };
 
 export const api = {
   overview: () => invoke<{ settings: Settings; version: string }>("overview"),

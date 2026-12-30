@@ -1,41 +1,35 @@
 import type { Language, Problem, Trouble } from "./api";
 
 const th = {
-  new: "แชตใหม่", search: "ค้นในแชต", none: "ไม่เจอแชตที่มีคำนี้", empty: "แชตที่คุยไว้จะอยู่ตรงนี้", settings: "ตั้งค่า",
+  new: "แชตใหม่", newKey: "แชตใหม่ (Ctrl+N)", chats: "รายการแชต", today: "วันนี้", yesterday: "เมื่อวาน", week: "7 วันที่ผ่านมา", older: "ก่อนหน้านั้น", latest: "ไปที่ข้อความล่าสุด", search: "ค้นในแชต", none: "ไม่เจอแชตที่มีคำนี้", empty: "แชตที่คุยไว้จะอยู่ตรงนี้", settings: "ตั้งค่า",
   ask: "อยากถามอะไร", askHint: "ถาม AI ตัวไหนก็ได้ที่เชื่อมไว้ใน NOAH เปลี่ยนโมเดลระหว่างคุยได้", "start.short": "ช่วยสรุปข้อความนี้ให้สั้นลง:", "start.mail": "ช่วยเขียนอีเมลสุภาพเรื่อง", "start.plain": "ช่วยอธิบายแบบเข้าใจง่ายว่า", write: "พิมพ์ข้อความ", writeHint: "Enter ส่ง Shift+Enter ขึ้นบรรทัดใหม่",
   send: "ส่ง", stop: "หยุดตอบ", model: "โมเดล", own: "ตามที่ตั้งไว้ใน {name}", thinking: "กำลังคิด",
-  copy: "คัดลอก", copied: "คัดลอกแล้ว", again: "ตอบใหม่", edit: "แก้ข้อความ", editing: "กำลังแก้ข้อความเดิม ข้อความหลังจากนั้นจะหายไปเมื่อส่ง", cancel: "ยกเลิก", dismiss: "ปิดคำเตือนนี้", cut: "คำตอบไม่จบ", unanswered: "ยังไม่มีคำตอบ",
+  copy: "คัดลอก", copied: "คัดลอกแล้ว", again: "ตอบใหม่", edit: "แก้ข้อความ", editing: "กำลังแก้ข้อความเดิม ข้อความหลังจากนั้นจะหายไปเมื่อส่ง", cancel: "ยกเลิก", dismiss: "ปิดคำเตือนนี้", cut: "คำตอบไม่จบ",
   files: "ใช้ไฟล์", filesOn: "{name} อ่านไฟล์ที่ NOAH เปิดให้ได้ เนื้อหาจะถูกส่งไปหาผู้ให้บริการนั้น ก่อนแก้อะไรจะถามคุณ",
   filesShut: "NOAH ยังไม่ให้ AI ใช้ไฟล์ เปิดในหน้า ให้ AI ใช้ไฟล์", filesOld: "ต้องอัปเดต NOAH เป็น 0.9 ก่อน จึงจะใช้ไฟล์ได้", filesCli: "{name} ใช้ไฟล์จากในแชตนี้ไม่ได้ เปิดหน้าต่าง CLI ของมันแล้วใช้ในนั้น หรือเลือก AI แบบ API",
   allow: "อนุญาต", allowAll: "อนุญาตทั้งหมดในคำตอบนี้", refuse: "ไม่อนุญาต", onPc: "ในเครื่อง {pc}", onThisPc: "ในเครื่องนี้", goesTo: "ไปที่ {to}", oldText: "ข้อความเดิม", newText: "ข้อความใหม่", command: "คำสั่ง", nothing: "(ว่าง)", commandHint: "คำสั่งเข้าถึงไฟล์นอกโฟลเดอร์ที่เลือกได้ และย้อนกลับไม่ได้",
-  rename: "เปลี่ยนชื่อ", title: "ชื่อแชต", save: "บันทึก", remove: "ลบแชต", removeAsk: "ลบแชตนี้ถาวรไหม เอากลับมาไม่ได้",
+  rename: "เปลี่ยนชื่อ", title: "ชื่อแชต", titleNeeded: "ใส่ชื่อก่อน", save: "บันทึก", remove: "ลบแชต", removeAsk: "ลบแชตนี้ถาวรไหม เอากลับมาไม่ได้",
   noModel: "ยังไม่ได้เชื่อม AI", noModelHint: "เชื่อมในตั้งค่าของ NOAH ใช้บัญชี Claude Code, Codex หรือ Antigravity CLI ที่มีอยู่ หรือใส่คีย์ API ก็ได้",
   away: "ต้องเปิด NOAH ก่อน", awayHint: "Chat ใช้ AI ที่เชื่อมไว้ใน NOAH เปิดแล้วหน้านี้จะพร้อมเอง", openNoah: "เปิด NOAH",
-  instructions: "คำสั่งประจำ", instructionsHint: "AI จะได้รับข้อความนี้ก่อนทุกแชต เช่น ให้ตอบสั้น หรือบอกว่าคุณทำงานอะไร",
-  language: "ภาษา", autoUpdate: "อัปเดตอัตโนมัติ", back: "กลับไปที่แชต",
+  answers: "การตอบ", instructions: "คำสั่งประจำ", instructionsHint: "AI จะได้รับข้อความนี้ก่อนทุกแชต เช่น ให้ตอบสั้น หรือบอกว่าคุณทำงานอะไร",
   privacy: "แชตเก็บเป็นไฟล์ในเครื่องนี้เท่านั้น ข้อความจะส่งไปหา AI ที่คุณเลือก",
-  version: "เวอร์ชัน {version}", check: "ตรวจอัปเดต", update: "อัปเดตเป็น {version}",
-  "self.idle": "", "self.checking": "กำลังตรวจ", "self.upToDate": "ล่าสุดแล้ว", "self.downloading": "กำลังโหลด {percent}%",
-  "self.offline": "ตรวจไม่ได้ เช็กอินเทอร์เน็ต", "self.signature": "ไม่ได้ติดตั้ง ลายเซ็นของไฟล์ไม่ถูกต้อง", "self.install": "เปิดตัวติดตั้งไม่ได้ ลองใหม่",
+  update: "อัปเดตเป็น {version}",
 };
 export type Key = keyof typeof th;
 const en: Record<Key, string> = {
-  new: "New chat", search: "Search chats", none: "No chat has these words.", empty: "Your chats will be here.", settings: "Settings",
+  new: "New chat", newKey: "New chat (Ctrl+N)", chats: "Chats", today: "Today", yesterday: "Yesterday", week: "Last 7 days", older: "Earlier", latest: "Go to the latest message", search: "Search chats", none: "No chat has these words.", empty: "Your chats will be here.", settings: "Settings",
   ask: "What would you like to ask?", askHint: "Ask any AI connected in NOAH. You can switch models as you go.", "start.short": "Make this text shorter:", "start.mail": "Write a polite e-mail about", "start.plain": "Explain in plain words", write: "Write a message", writeHint: "Enter sends, Shift+Enter starts a new line",
   send: "Send", stop: "Stop", model: "Model", own: "As set in {name}", thinking: "Thinking",
-  copy: "Copy", copied: "Copied", again: "Answer again", edit: "Edit message", editing: "You are changing an earlier message. What came after it goes away when you send.", cancel: "Cancel", dismiss: "Close this warning", cut: "Unfinished", unanswered: "No answer yet",
+  copy: "Copy", copied: "Copied", again: "Answer again", edit: "Edit message", editing: "You are changing an earlier message. What came after it goes away when you send.", cancel: "Cancel", dismiss: "Close this warning", cut: "Unfinished",
   files: "Use files", filesOn: "{name} can read the files NOAH opens to it, and what it reads goes to that provider. You are asked before anything changes.",
   filesShut: "NOAH lets no AI use files yet. Open its page Files for AI.", filesOld: "Update NOAH to 0.9 to use files.", filesCli: "{name} cannot use files from this chat. Use them in its own CLI window, or choose an API.",
   allow: "Allow", allowAll: "Allow all in this answer", refuse: "Do not allow", onPc: "On {pc}", onThisPc: "On this PC", goesTo: "to {to}", oldText: "Old text", newText: "New text", command: "Command", nothing: "(empty)", commandHint: "Commands reach files outside the chosen folders, and cannot be undone.",
-  rename: "Rename", title: "Chat name", save: "Save", remove: "Delete chat", removeAsk: "Delete this chat for good? It cannot be brought back.",
+  rename: "Rename", title: "Chat name", titleNeeded: "Give it a name first", save: "Save", remove: "Delete chat", removeAsk: "Delete this chat for good? It cannot be brought back.",
   noModel: "No AI is connected yet", noModelHint: "Connect one in NOAH's settings: your Claude Code, Codex or Antigravity CLI account, or an API key.",
   away: "Open NOAH first", awayHint: "Chat uses the AI you connected in NOAH. This page gets ready by itself once NOAH is open.", openNoah: "Open NOAH",
-  instructions: "Standing instructions", instructionsHint: "The AI gets this before every chat: to answer briefly, for example, or what you work on.",
-  language: "Language", autoUpdate: "Update automatically", back: "Back to the chat",
+  answers: "Answers", instructions: "Standing instructions", instructionsHint: "The AI gets this before every chat: to answer briefly, for example, or what you work on.",
   privacy: "Chats are kept as files on this PC only. Your messages go to the AI you choose.",
-  version: "Version {version}", check: "Check for updates", update: "Update to {version}",
-  "self.idle": "", "self.checking": "Checking", "self.upToDate": "Up to date", "self.downloading": "Downloading {percent}%",
-  "self.offline": "Could not check. Check your internet.", "self.signature": "Not installed: the file is not signed by NOAH.", "self.install": "The installer did not start. Try again.",
+  update: "Update to {version}",
 };
 const texts = { th, en };
 export const words = (language: Language) => (key: Key, values: Record<string, string | number> = {}) =>

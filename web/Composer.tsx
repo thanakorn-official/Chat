@@ -1,6 +1,6 @@
 /** Where the user writes, and chooses who answers. */
 import { Button, IconButton, Logo } from "@noah/ui";
-import { ArrowUp, FolderOpen, Square, X } from "lucide-react";
+import { ArrowUp, ChevronDown, FolderOpen, Square, X } from "lucide-react";
 import { useLayoutEffect, useRef } from "react";
 import type { Model } from "./api";
 import type { T } from "./i18n";
@@ -21,12 +21,15 @@ export function Composer({ draft, setDraft, models, model, pick, busy, editing, 
   }, [draft]);
   useLayoutEffect(() => { if (editing) field.current?.focus(); }, [editing]);
   const chosen = models.find((one) => one.id === model);
-  const provider = grouped(models, (name) => name).find((group) => group.models.some((one) => one.id === model))?.name ?? "";
+  const groups = grouped(models, (name) => t("own", { name }));
+  const group = groups.find((one) => one.models.some(({ id }) => id === model));
+  const provider = group?.name ?? "";
+  const shown = group && group.models.length > 1 ? group.models.find(({ id }) => id === model)?.name : provider;
   const note = !chosen ? null : chosen.tools === undefined ? "filesOld" : !chosen.tools ? "filesCli" : filesOpen === false ? "filesShut" : "filesOn";
   const ready = !busy && model !== null && draft.trim() !== "";
   return (
     <form className="composer" onSubmit={(event) => { event.preventDefault(); if (ready) send(); }}>
-      {editing && <p className="editing"><span>{t("editing")}</span><IconButton kind="quiet" icon={X} name={t("cancel")} onClick={cancelEdit} /></p>}
+      {editing && <p className="editing"><span>{t("editing")}</span><IconButton small kind="quiet" icon={X} name={t("cancel")} onClick={cancelEdit} /></p>}
       <textarea
         ref={field} autoFocus rows={1} value={draft} placeholder={t("write")} aria-label={t("write")} title={t("writeHint")}
         onChange={(event) => setDraft(event.target.value)}
@@ -38,21 +41,24 @@ export function Composer({ draft, setDraft, models, model, pick, busy, editing, 
           if (ready) send();
         }}
       />
-      {files && note && <p className="files-note"><span>{t(note, { name: provider })}</span>{note === "filesShut" && <Button onClick={openNoah}>{t("openNoah")}</Button>}</p>}
-      <div className="row">
+      {files && note && <p className="files-note"><span>{t(note, { name: provider })}</span>{note === "filesShut" && <Button small onClick={openNoah}>{t("openNoah")}</Button>}</p>}
+      <div className="tools">
         {/* Where the window can draw its own list, the logos are in it too; elsewhere only the chosen one shows. */}
-        <label className="model" hidden={models.length === 0}>
-        {model && <Logo of={providerOf(model)} name={chosen?.name} size={18} />}
-        <select aria-label={t("model")} value={model ?? ""} onChange={(event) => pick(event.target.value)}>
-          {grouped(models, (name) => t("own", { name })).map((group) => group.models.length === 1
-            ? group.models.map((one) => <option key={one.id} value={one.id}><Logo of={group.provider} name={group.name} size={16} />{group.name}</option>)
-            : <optgroup key={group.name} label={group.name}>{group.models.map((one) => <option key={one.id} value={one.id}><Logo of={group.provider} name={group.name} size={16} />{one.name}</option>)}</optgroup>)}
-        </select>
-        </label>
-        {chosen && <Button kind="quiet" className="files" icon={FolderOpen} aria-pressed={files} onClick={() => useFiles(!files)}>{t("files")}</Button>}
+        <div className="model" hidden={models.length === 0}>
+          {model && <Logo of={providerOf(model)} name={chosen?.name} size={18} />}
+          <span aria-hidden="true">{shown}</span>
+          <ChevronDown size={16} aria-hidden="true" />
+          <select aria-label={t("model")} title={shown} value={model ?? ""} onChange={(event) => pick(event.target.value)}>
+            {groups.map((one) => one.models.length === 1
+              ? one.models.map(({ id }) => <option key={id} value={id}><Logo of={one.provider} name={one.name} size={16} />{one.name}</option>)
+              : <optgroup key={one.name} label={one.name}>{one.models.map(({ id, name }) => <option key={id} value={id}><Logo of={one.provider} name={one.name} size={16} />{name}</option>)}</optgroup>)}
+          </select>
+        </div>
+        {chosen && <Button kind="quiet" icon={FolderOpen} aria-pressed={files} onClick={() => useFiles(!files)}>{t("files")}</Button>}
+        <span />
         {busy
-          ? <Button icon={Square} onClick={stop}>{t("stop")}</Button>
-          : <Button kind="primary" icon={ArrowUp} type="submit" disabled={!ready}>{t("send")}</Button>}
+          ? <Button short icon={Square} onClick={stop}>{t("stop")}</Button>
+          : <Button short kind="primary" icon={ArrowUp} type="submit" disabled={!ready}>{t("send")}</Button>}
       </div>
     </form>
   );

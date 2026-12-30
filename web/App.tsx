@@ -1,7 +1,7 @@
-import { Ask, Button, Field, Hint, IconButton, Moai, Problem as Wrong } from "@noah/ui";
-import { Pencil, Trash2 } from "lucide-react";
+import { Actions, Ask, Button, Field, Form, IconButton, Moai, Problem as Wrong, useEscape, type SelfUpdate } from "@noah/ui";
+import { ChevronLeft, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { api, onSaid, onSelfUpdate, type Chat, type Model, type Problem, type SelfUpdate, type Settings, type Summary, type Trouble } from "./api";
+import { api, onSaid, onSelfUpdate, type Chat, type Model, type Problem, type Settings, type Summary, type Trouble } from "./api";
 import { Composer } from "./Composer";
 import { Conversation } from "./Conversation";
 import { problems, troubleText, words, type T } from "./i18n";
@@ -13,25 +13,30 @@ import { Sidebar } from "./Sidebar";
 /** How often NOAH is looked for while it is away. */
 const LOOK_EVERY = 3000;
 const NEW = "";
+/** The beginnings of a question, for who does not know what to write. */
+const STARTS = ["start.short", "start.mail", "start.plain"] as const;
 
-function Head({ chat, rename, remove, t }: { chat: Chat; rename: (title: string) => void; remove: () => void; t: T }) {
+/** What is open, and what can be done with it. Where the window has no room for the chats beside it, the way to them. */
+function Head({ title, list, chat, t }: { title: string; list: () => void; chat?: { rename: (title: string) => void; remove: () => void } | undefined; t: T }) {
   const [doing, setDoing] = useState<"rename" | "remove" | null>(null);
-  const [title, setTitle] = useState(chat.title);
+  const [name, setName] = useState(title);
+  useEscape(doing ? () => setDoing(null) : undefined);
   return (
-    <header>
-      <h1>{chat.title}</h1>
-      <IconButton kind="quiet" icon={Pencil} name={t("rename")} aria-expanded={doing === "rename"} onClick={() => { setTitle(chat.title); setDoing(doing === "rename" ? null : "rename"); }} />
-      <IconButton kind="quiet" icon={Trash2} name={t("remove")} aria-expanded={doing === "remove"} onClick={() => setDoing(doing === "remove" ? null : "remove")} />
-      {doing === "rename" && (
-        <form onSubmit={(event) => { event.preventDefault(); setDoing(null); rename(title); }}>
-          <Field label={t("title")} autoFocus maxLength={60} value={title} onChange={(event) => setTitle(event.target.value)} />
-          <Button kind="primary" type="submit" disabled={!title.trim()}>{t("save")}</Button>
-          <Button onClick={() => setDoing(null)}>{t("cancel")}</Button>
-        </form>
-      )}
-      {doing === "remove" && (
+    <header className="head">
+      <div className="to-chats"><IconButton kind="quiet" icon={ChevronLeft} name={t("chats")} onClick={list} /></div>
+      {doing === "rename" && chat ? (
+        <Form onSend={() => { setDoing(null); chat.rename(name); }}>
+          <Field label={t("title")} autoFocus needed={t("titleNeeded")} maxLength={60} value={name} onChange={(event) => setName(event.target.value)} />
+          <Actions><Button kind="primary" type="submit">{t("save")}</Button><Button onClick={() => setDoing(null)}>{t("cancel")}</Button></Actions>
+        </Form>
+      ) : <h1>{title}</h1>}
+      {chat && doing !== "rename" && <>
+        <IconButton kind="quiet" icon={Pencil} name={t("rename")} onClick={() => { setName(title); setDoing("rename"); }} />
+        <IconButton kind="quiet" icon={Trash2} name={t("remove")} aria-expanded={doing === "remove"} onClick={() => setDoing(doing === "remove" ? null : "remove")} />
+      </>}
+      {doing === "remove" && chat && (
         <Ask danger text={t("removeAsk")} close={{ name: t("dismiss"), run: () => setDoing(null) }}>
-          <Button kind="danger" onClick={remove}>{t("remove")}</Button>
+          <Button kind="danger" onClick={chat.remove}>{t("remove")}</Button>
         </Ask>
       )}
     </header>
@@ -47,6 +52,9 @@ export function App() {
   const [search, setSearch] = useState("");
   const [chat, setChat] = useState<Chat | null>(null);
   const [inSettings, setInSettings] = useState(false);
+  /** Whether a window that has room for one of them shows the chats, not the open one. */
+  const [listing, setListing] = useState(false);
+  const searchField = useRef<HTMLInputElement>(null);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<number | null>(null);
   /** The answers on their way, by chat. */
@@ -121,11 +129,14 @@ export function App() {
   }, [look, ready]);
   useEffect(() => { const timer = setTimeout(list, search ? 150 : 0); return () => clearTimeout(timer); }, [list, search]);
 
-  const create = useCallback(() => { setChat(null); setEditing(null); setInSettings(false); setProblem(null); }, []);
+  const create = useCallback(() => { setChat(null); setEditing(null); setInSettings(false); setListing(false); setProblem(null); }, []);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      // What was typed there is kept once its field is left.
-      if (event.key === "Escape") { if (document.activeElement instanceof HTMLTextAreaElement) document.activeElement.blur(); setInSettings(false); } if (event.ctrlKey && event.key.toLowerCase() === "n") { event.preventDefault(); create(); } };
+      if (!event.ctrlKey || event.altKey || event.shiftKey) return;
+      const key = event.key.toLowerCase();
+      if (key === "n") { event.preventDefault(); create(); }
+      if (key === "k") { event.preventDefault(); setListing(true); requestAnimationFrame(() => searchField.current?.select()); }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [create]);
@@ -167,38 +178,42 @@ export function App() {
   const remove = () => { if (chat) void api.remove(chat.id).then(() => { create(); return list(); }, fail); };
   const trouble = chat && troubles[chat.id];
 
+  const wrong = problem && <Wrong close={{ name: t("dismiss"), run: () => setProblem(null) }}>{problems[settings.language][problem]}</Wrong>;
+  const waits = models === null || ready;
+
   return (
-    <div className="app">
+    <div className="app" data-listing={listing ? "" : undefined}>
       <Sidebar
-        chats={chats} open={chat?.id ?? null} busy={new Set(Object.keys(live))} search={search} setSearch={setSearch}
-        pick={pick} create={create} settings={() => setInSettings(true)} inSettings={inSettings} t={t}
+        chats={chats} open={chat?.id ?? null} busy={new Set(Object.keys(live))} search={search} setSearch={setSearch} field={searchField}
+        pick={pick} create={create} settings={() => { setInSettings(true); setListing(false); }} inSettings={inSettings} self={self} t={t}
       />
-      <main>
-        {inSettings
-          ? <>{problem && <Wrong close={{ name: t("dismiss"), run: () => setProblem(null) }}>{problems[settings.language][problem]}</Wrong>}<SettingsPage settings={settings} version={version} self={self} save={save} close={() => setInSettings(false)} t={t} /></>
-          : (
-            <>
-              {chat && <Head key={`head ${chat.id}`} chat={chat} rename={(title) => void api.rename(chat.id, title).then((next) => { setChat(next); return list(); }, fail)} remove={remove} t={t} />}
-              {chat
-                ? <Conversation chat={chat} language={settings.language} decide={(number, reply) => void api.decide(chat.id, number, reply)} live={live[chat.id]} problem={trouble ? troubleText(trouble, settings.language) : null} models={known} again={again} edit={(at) => { setEditing(at); setDraft(chat.messages[at]?.content ?? ""); }} t={t} />
-                : (
-                  <div className="start">
-                    <Moai of="chat" size={148} state={ready || models === null ? "whole" : "ghost"} />
-                    <h1>{t(ready || models === null ? "ask" : models === "away" ? "away" : "noModel")}</h1>
-                    <Hint>{t(ready || models === null ? "askHint" : models === "away" ? "awayHint" : "noModelHint")}</Hint>
-                    {models !== null && !ready && <Button kind="primary" onClick={() => void api.openNoah().catch(fail)}>{t("openNoah")}</Button>}
-                    {ready && draft === "" && <ul className="starts">{(["start.short", "start.mail", "start.plain"] as const).map((key) => <li key={key}><Button onClick={() => begin(`${t(key)} `)}>{t(key)}</Button></li>)}</ul>}
-                  </div>
-                )}
-              {problem && <Wrong close={{ name: t("dismiss"), run: () => setProblem(null) }}>{problems[settings.language][problem]}</Wrong>}
+      <main className="ui-main">
+        {inSettings ? <>{wrong}<SettingsPage settings={settings} version={version} self={self} save={save} close={() => setInSettings(false)} t={t} /></> : (
+          <div className="room">
+            <Head key={`head ${key}`} title={chat?.title ?? t("new")} list={() => setListing(true)} t={t}
+              chat={chat ? { remove, rename: (title) => void api.rename(chat.id, title).then((next) => { setChat(next); return list(); }, fail) } : undefined} />
+            {chat
+              ? <Conversation chat={chat} language={settings.language} decide={(number, reply) => void api.decide(chat.id, number, reply)} live={live[chat.id]} problem={trouble ? troubleText(trouble, settings.language) : null} models={known} again={again} edit={(at) => { setEditing(at); setDraft(chat.messages[at]?.content ?? ""); }} t={t} />
+              : (
+                <div className="start">
+                  <Moai of="chat" size={148} state={waits ? "whole" : "ghost"} />
+                  <h2>{t(waits ? "ask" : models === "away" ? "away" : "noModel")}</h2>
+                  <p>{t(waits ? "askHint" : models === "away" ? "awayHint" : "noModelHint")}</p>
+                  {!waits && <Button kind="primary" onClick={() => void api.openNoah().catch(fail)}>{t("openNoah")}</Button>}
+                  {ready && draft === "" && <ul>{STARTS.map((key) => <li key={key}><Button onClick={() => begin(`${t(key)} `)}>{t(key)}</Button></li>)}</ul>}
+                </div>
+              )}
+            <div className="write">
+              {wrong}
               <Composer
                 key={`write ${key}`} draft={draft} setDraft={setDraft} models={known} model={model} pick={(id) => save({ model: id })}
                 files={settings.files} useFiles={(files) => save({ files })} filesOpen={filesOpen} openNoah={() => void api.openNoah().catch(fail)}
                 busy={chat !== null && live[chat.id] !== undefined} editing={editing !== null} cancelEdit={() => { setEditing(null); setDraft(""); }}
                 send={send} stop={() => { if (chat) void api.stop(chat.id); }} t={t}
               />
-            </>
-          )}
+            </div>
+          </div>
+        )}
       </main>
     </div>
   );

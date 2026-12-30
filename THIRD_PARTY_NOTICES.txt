@@ -696,7 +696,7 @@ License: MIT
 Source: https://github.com/mbrubeck/rust-debug-unreachable
 LICENSE-MIT: text 103
 
---- noah-kit 0.8.1
+--- noah-kit 0.12.0
 License: MIT
 The package ships no license file; its license is the one named above.
 
@@ -1659,7 +1659,7 @@ Source: https://github.com/dtolnay/zmij
 LICENSE-MIT: text 3
 
 ==============================================================================
-npm packages in Chat's window (109)
+npm packages in Chat's window (110)
 ==============================================================================
 
 --- bail 2.0.2
@@ -2027,7 +2027,7 @@ License: MIT
 Source: https://github.com/vercel/ms#readme
 license.md: text 210
 
---- @noah/ui 0.7.0
+--- @noah/ui 0.8.0
 License: MIT
 LICENSE: text 211
 NOTICE.txt: text 212
@@ -2146,6 +2146,11 @@ LICENSE: text 183
 --- @types/react 19.3.4
 License: MIT
 Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react
+LICENSE: text 183
+
+--- @types/react-dom 19.3.0
+License: MIT
+Source: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom
 LICENSE: text 183
 
 --- @types/unist 2.0.11
