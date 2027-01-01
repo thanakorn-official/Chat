@@ -1,6 +1,6 @@
 /** Where the user writes, and chooses who answers. */
 import { Button, IconButton, Logo } from "@noah/ui";
-import { ArrowUp, ChevronDown, FolderOpen, Square, X } from "lucide-react";
+import { ArrowUp, ChevronDown, FolderOpen, Square, X } from "@noah/ui/signs";
 import { useLayoutEffect, useRef } from "react";
 import type { Model } from "./api";
 import type { T } from "./i18n";

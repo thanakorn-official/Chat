@@ -1,5 +1,5 @@
 import { Ask, Button } from "@noah/ui";
-import { Check, X } from "lucide-react";
+import { Check, X } from "@noah/ui/signs";
 import type { Did, Language } from "./api";
 import type { T } from "./i18n";
 import { preview, stepText, toolText, type Live } from "./steps";

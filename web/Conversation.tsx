@@ -1,6 +1,6 @@
 import { Bubble, Button, CopyButton, IconButton, Latest, Logo, Problem, Thinking, useFollow } from "@noah/ui";
 import { Markdown } from "@noah/ui/markdown";
-import { ArrowDown, Check, Copy, Pencil, RotateCw } from "lucide-react";
+import { ArrowDown, Check, Copy, Pencil, RotateCw } from "@noah/ui/signs";
 import { useMemo } from "react";
 import { api, type Chat, type Language, type Message, type Model } from "./api";
 import type { T } from "./i18n";

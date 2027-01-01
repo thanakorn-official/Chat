@@ -1,40 +1,47 @@
-/* What only Chat has; everything shared comes from @noah/ui. The chats lie on the bare ground, the open one on its sheet. */
+/* What only Chat has; everything shared comes from @noah/ui. */
 html, body, #root { height: 100%; }
 .app { height: 100%; display: grid; grid-template-columns: clamp(208px, 27vw, 284px) minmax(0, 1fr); background: var(--ground); }
 
 /* The chats */
-.app > nav { min-height: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: var(--s-3); padding: var(--s-3) var(--s-2) var(--s-3) var(--s-3); }
+.app > nav { min-height: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: var(--s-3); padding: var(--s-4) var(--s-2) var(--s-3) var(--s-3); }
 .app > nav > .ui-brand { gap: var(--s-2); padding: 0 var(--s-1); }
 nav .top { display: grid; gap: var(--s-2); }
-nav .ui-find { min-height: var(--h-control); border-color: var(--line-2); }
+nav .ui-find { min-height: var(--h-control); border-color: transparent; background: var(--wash); }
+nav .ui-find:focus-within { background: var(--raised); }
 .chats { overflow: hidden auto; margin-right: calc(var(--s-2) * -1); padding: 2px; scrollbar-gutter: stable; }
 .chats section + section { margin-top: var(--s-4); }
 .chats h2 { padding: 0 var(--s-3) var(--s-1); font-size: var(--t-xs); font-weight: 500; color: var(--ink-3); }
 .chats ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
-.chats button { width: 100%; min-height: var(--h-control); padding: var(--s-1) var(--s-3); display: flex; align-items: center; gap: var(--s-2); border: 0; border-radius: var(--r-control); background: none; color: var(--ink-2); font-weight: 500; text-align: left; cursor: pointer; transition: background var(--quick), color var(--quick); }
+.chats button { width: 100%; min-height: var(--h-control); padding: var(--s-1) var(--s-3); display: flex; align-items: center; gap: var(--s-2); border: 0; border-radius: 11px; background: none; color: var(--ink-2); font-weight: 500; text-align: left; cursor: pointer; transition: background var(--quick), color var(--quick); }
 .chats button:hover { background: var(--hover); color: var(--ink); }
-.chats button[aria-current] { background: var(--raised); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--line); }
+.chats button[aria-current] { background: var(--raised); color: var(--ink); font-weight: 700; }
 .chats button span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chats > p { padding: var(--s-1) var(--s-3); font-size: var(--t-sm); color: var(--ink-2); }
 nav footer { display: grid; gap: var(--s-2); }
 nav footer .ui-button[data-kind="quiet"] { justify-content: start; }
-nav footer .ui-button[aria-current] { background: var(--raised); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+nav footer .ui-button[aria-current] { background: var(--raised); color: var(--ink); }
 
 /* The open chat: its name above, its words in the middle, and where to write at the foot */
 .ui-main:has(> .room) { overflow: hidden; scrollbar-gutter: auto; }
 .room { --edge-space: max(var(--s-6), calc((100% - 760px) / 2)); flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .ui-main > .ui-problem { margin: var(--s-4) var(--s-4) 0; }
-.head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1); padding: var(--s-2) var(--s-3) var(--s-2) var(--s-5); border-bottom: 1px solid var(--line); }
-.head h1 { flex: 1; min-width: 0; min-height: var(--h-control); font-size: var(--t-lg); font-weight: 600; line-height: var(--h-control); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.head > .ui-form { flex: 1; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-2); padding: var(--s-1) 0 var(--s-2); }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1); padding: var(--s-4) calc(var(--edge-space) - var(--s-2)) var(--s-2) var(--edge-space); }
+.head h1 { flex: 1; min-width: 0; min-height: var(--h-control); font-size: var(--t-xl); font-weight: 800; line-height: var(--h-control); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.head > .ui-form { flex: 1; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-2); padding: var(--s-1) var(--s-2) var(--s-2) 0; }
 .head > .ui-ask { flex: 1 0 100%; margin: var(--s-1) var(--s-2) var(--s-2) 0; }
 .to-chats { display: none; }
 
-.start { flex: 1; min-height: 0; overflow: hidden auto; display: grid; justify-items: center; align-content: safe center; gap: var(--s-2); padding: var(--s-6) var(--edge-space); text-align: center; }
-.start h2 { margin-top: var(--s-3); font-size: var(--t-2xl); font-weight: 700; line-height: 1.35; }
-.start p { max-width: 46ch; color: var(--ink-2); text-wrap: pretty; }
-.start > .ui-button { margin-top: var(--s-3); }
-.start ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); margin-top: var(--s-4); }
+/* Before the first word the place to write is in the middle, and the moai stands on it. */
+.room[data-new] { justify-content: safe center; overflow: hidden auto; padding-bottom: 7vh; }
+.room[data-new] > .head { position: absolute; top: 0; left: 0; padding-right: 0; }
+.start { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); padding: var(--s-7) calc(var(--edge-space) + var(--s-5)) 0 var(--edge-space); }
+.start > div { min-width: 0; padding-bottom: var(--s-4); }
+.start h1 { font-size: clamp(24px, 4.6vw, 38px); font-weight: 800; line-height: 1.3; }
+.start p { max-width: 42ch; color: var(--ink-2); text-wrap: pretty; }
+.start .ui-button { margin-top: var(--s-3); }
+.room[data-new] > .write { padding-bottom: 0; }
+.starts { flex: none; display: flex; flex-wrap: wrap; gap: var(--s-2); padding: var(--s-3) var(--edge-space) 0; }
+.starts[data-over] { visibility: hidden; }
 
 .conversation { position: relative; flex: 1; min-height: 0; overflow: hidden auto; padding: var(--s-6) var(--edge-space) var(--s-5); }
 .conversation ol { display: grid; gap: var(--s-5); }
@@ -48,7 +55,8 @@ nav footer .ui-button[aria-current] { background: var(--raised); color: var(--in
 
 /* Where the user writes */
 .write { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); padding: 0 var(--edge-space) var(--s-4); }
-.composer { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1); padding: var(--s-2); background: var(--raised); border: 1px solid var(--edge); border-radius: var(--r-card); transition: border-color var(--quick); }
+.composer { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1); padding: var(--s-2); background: var(--raised); border: 1px solid var(--edge); border-radius: var(--r-sheet); transition: border-color var(--quick); }
+.room[data-new] .composer { border-radius: var(--r-card); }
 .composer:focus-within { border-color: var(--accent); }
 .composer textarea { width: 100%; max-height: 36vh; padding: 6px var(--s-2); border: 0; outline: none; background: none; color: inherit; line-height: 1.55; resize: none; user-select: text; }
 .composer textarea::placeholder { color: var(--ink-3); opacity: 1; }
@@ -95,14 +103,14 @@ nav footer .ui-button[aria-current] { background: var(--raised); color: var(--in
   .app:not([data-listing]) > nav, .app[data-listing] > .ui-main { display: none; }
   .app > nav { padding: var(--s-3) var(--s-4); }
   .chats button { min-height: 44px; }
-  .app > .ui-main { grid-row: 1; margin: 0; border-width: 0; border-radius: 0; }
+  .app > .ui-main { grid-row: 1; }
   .room { --edge-space: var(--s-4); }
-  .head { padding: var(--s-1) var(--s-2); }
+  .head { padding: var(--s-2); }
   .to-chats { display: block; }
 }
 @media (max-width: 440px) {
   .composer .tools > .ui-button:not([data-kind="primary"]) { padding-inline: 9px; }
   .head > .ui-form { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-height: 560px) { .start > .ui-moai { display: none; } }
+@media (max-height: 440px) { .start > .ui-moai { display: none; } }
 @media (forced-colors: active) { .asking pre { border: 1px solid CanvasText; } }

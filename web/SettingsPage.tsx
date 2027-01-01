@@ -1,4 +1,5 @@
 import { Section, Settings, TextArea, type SelfUpdate } from "@noah/ui";
+import { chat } from "@noah/ui/statues/chat";
 import { useEffect, useRef, useState } from "react";
 import { api, type Settings as Set } from "./api";
 import type { T } from "./i18n";
@@ -20,7 +21,7 @@ export function SettingsPage({ settings, version, self, save, close, t }: {
   settings: Set; version: string; self: SelfUpdate; save: (part: Partial<Set>) => void; close: () => void; t: T;
 }) {
   return (
-    <Settings of="chat" name="Chat" version={version} language={settings.language} onLanguage={(language) => save({ language })}
+    <Settings of={chat} name="Chat" version={version} language={settings.language} onLanguage={(language) => save({ language })}
       update={self} auto={settings.autoUpdate} onAuto={(autoUpdate) => save({ autoUpdate })} onCheck={() => void api.checkUpdate()} onInstall={() => void api.installUpdate()}
       licence={licence} parts={parts} note={t("privacy")} onClose={close}>
       <Section title={t("answers")}><Instructions kept={settings.instructions} keep={(instructions) => save({ instructions })} t={t} /></Section>

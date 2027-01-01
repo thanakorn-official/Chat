@@ -1,6 +1,7 @@
 /** The chats, on the ground beside the open one. */
-import { Button, Mark, SearchField, type SelfUpdate } from "@noah/ui";
-import { Plus, Settings2 } from "lucide-react";
+import { Button, Moai, SearchField, type SelfUpdate } from "@noah/ui";
+import { Plus, Settings2 } from "@noah/ui/signs";
+import { chat as statue } from "@noah/ui/statues/chat";
 import type { RefObject } from "react";
 import { api, type Summary } from "./api";
 import { byAge } from "./chats";
@@ -12,7 +13,7 @@ export function Sidebar({ chats, open, busy, search, setSearch, field, pick, cre
 }) {
   return (
     <nav aria-label={t("chats")}>
-      <header className="ui-brand"><Mark of="chat" size={28} /><span>Chat</span></header>
+      <header className="ui-brand"><Moai of={statue} size={38} /><span>Chat</span></header>
       <div className="top"><Button icon={Plus} title={t("newKey")} onClick={create}>{t("new")}</Button><SearchField ref={field} label={t("search")} value={search} onChange={setSearch} /></div>
       <div className="chats">
         {byAge(chats, Date.now()).map(({ age, chats }) => (

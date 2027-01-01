@@ -1,5 +1,6 @@
 import { Actions, Ask, Button, Field, Form, IconButton, Moai, Problem as Wrong, useEscape, type SelfUpdate } from "@noah/ui";
-import { ChevronLeft, Pencil, Trash2 } from "lucide-react";
+import { ChevronLeft, Pencil, Trash2 } from "@noah/ui/signs";
+import { chat as statue } from "@noah/ui/statues/chat";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, onSaid, onSelfUpdate, type Chat, type Model, type Problem, type Settings, type Summary, type Trouble } from "./api";
 import { Composer } from "./Composer";
@@ -17,9 +18,9 @@ const NEW = "";
 const STARTS = ["start.short", "start.mail", "start.plain"] as const;
 
 /** What is open, and what can be done with it. Where the window has no room for the chats beside it, the way to them. */
-function Head({ title, list, chat, t }: { title: string; list: () => void; chat?: { rename: (title: string) => void; remove: () => void } | undefined; t: T }) {
+function Head({ title, list, chat, t }: { title: string | null; list: () => void; chat?: { rename: (title: string) => void; remove: () => void } | undefined; t: T }) {
   const [doing, setDoing] = useState<"rename" | "remove" | null>(null);
-  const [name, setName] = useState(title);
+  const [name, setName] = useState(title ?? "");
   useEscape(doing ? () => setDoing(null) : undefined);
   return (
     <header className="head">
@@ -29,9 +30,9 @@ function Head({ title, list, chat, t }: { title: string; list: () => void; chat?
           <Field label={t("title")} autoFocus needed={t("titleNeeded")} maxLength={60} value={name} onChange={(event) => setName(event.target.value)} />
           <Actions><Button kind="primary" type="submit">{t("save")}</Button><Button onClick={() => setDoing(null)}>{t("cancel")}</Button></Actions>
         </Form>
-      ) : <h1>{title}</h1>}
+      ) : title !== null && <h1>{title}</h1>}
       {chat && doing !== "rename" && <>
-        <IconButton kind="quiet" icon={Pencil} name={t("rename")} onClick={() => { setName(title); setDoing("rename"); }} />
+        <IconButton kind="quiet" icon={Pencil} name={t("rename")} onClick={() => { setName(title ?? ""); setDoing("rename"); }} />
         <IconButton kind="quiet" icon={Trash2} name={t("remove")} aria-expanded={doing === "remove"} onClick={() => setDoing(doing === "remove" ? null : "remove")} />
       </>}
       {doing === "remove" && chat && (
@@ -189,18 +190,19 @@ export function App() {
       />
       <main className="ui-main">
         {inSettings ? <>{wrong}<SettingsPage settings={settings} version={version} self={self} save={save} close={() => setInSettings(false)} t={t} /></> : (
-          <div className="room">
-            <Head key={`head ${key}`} title={chat?.title ?? t("new")} list={() => setListing(true)} t={t}
+          <div className="room" data-new={chat ? undefined : ""}>
+            <Head key={`head ${key}`} title={chat?.title ?? null} list={() => setListing(true)} t={t}
               chat={chat ? { remove, rename: (title) => void api.rename(chat.id, title).then((next) => { setChat(next); return list(); }, fail) } : undefined} />
             {chat
               ? <Conversation chat={chat} language={settings.language} decide={(number, reply) => void api.decide(chat.id, number, reply)} live={live[chat.id]} problem={trouble ? troubleText(trouble, settings.language) : null} models={known} again={again} edit={(at) => { setEditing(at); setDraft(chat.messages[at]?.content ?? ""); }} t={t} />
               : (
                 <div className="start">
-                  <Moai of="chat" size={148} state={waits ? "whole" : "ghost"} />
-                  <h2>{t(waits ? "ask" : models === "away" ? "away" : "noModel")}</h2>
-                  <p>{t(waits ? "askHint" : models === "away" ? "awayHint" : "noModelHint")}</p>
-                  {!waits && <Button kind="primary" onClick={() => void api.openNoah().catch(fail)}>{t("openNoah")}</Button>}
-                  {ready && draft === "" && <ul>{STARTS.map((key) => <li key={key}><Button onClick={() => begin(`${t(key)} `)}>{t(key)}</Button></li>)}</ul>}
+                  <div>
+                    <h1>{t(waits ? "ask" : models === "away" ? "away" : "noModel")}</h1>
+                    <p>{t(waits ? "askHint" : models === "away" ? "awayHint" : "noModelHint")}</p>
+                    {!waits && <Button kind="primary" onClick={() => void api.openNoah().catch(fail)}>{t("openNoah")}</Button>}
+                  </div>
+                  <Moai of={statue} unit="clamp(40px, 11vw, 62px)" state={waits ? "whole" : "ghost"} />
                 </div>
               )}
             <div className="write">
@@ -212,6 +214,7 @@ export function App() {
                 send={send} stop={() => { if (chat) void api.stop(chat.id); }} t={t}
               />
             </div>
+            {!chat && ready && <ul className="starts" data-over={draft === "" ? undefined : ""}>{STARTS.map((key) => <li key={key}><Button onClick={() => begin(`${t(key)} `)}>{t(key)}</Button></li>)}</ul>}
           </div>
         )}
       </main>
